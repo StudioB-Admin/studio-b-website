@@ -1,0 +1,59 @@
+{
+  "projects": [
+    {
+      "title": "Nachtfalter",
+      "category": "Film",
+      "year": "2024",
+      "description": "Originalmusik & Sound Design für einen Kurzfilm.",
+      "featured": true,
+      "mediaType": "image",
+      "media": "assets/media/nachtfalter.svg",
+      "thumbnail": "assets/media/nachtfalter.svg",
+      "link": ""
+    },
+    {
+      "title": "Zwischen den Zeilen",
+      "category": "Podcast",
+      "year": "2024",
+      "description": "Musikalisches Konzept und Audioproduktion für eine Gesprächsreihe.",
+      "featured": true,
+      "mediaType": "image",
+      "media": "assets/media/zwischen-den-zeilen.svg",
+      "thumbnail": "assets/media/zwischen-den-zeilen.svg",
+      "link": ""
+    },
+    {
+      "title": "Die letzte Schicht",
+      "category": "Dokumentation",
+      "year": "2023",
+      "description": "Komposition und Sound Design für einen Dokumentarfilm.",
+      "featured": true,
+      "mediaType": "image",
+      "media": "assets/media/die-letzte-schicht.svg",
+      "thumbnail": "assets/media/die-letzte-schicht.svg",
+      "link": ""
+    },
+    {
+      "title": "Waldstück",
+      "category": "Theater",
+      "year": "2023",
+      "description": "Komposition für eine Performance im Stadtraum.",
+      "featured": false,
+      "mediaType": "image",
+      "media": "assets/media/waldstueck.svg",
+      "thumbnail": "assets/media/waldstueck.svg",
+      "link": ""
+    },
+    {
+      "title": "Offene Frequenzen",
+      "category": "Audio Branding",
+      "year": "2022",
+      "description": "Audio-Identität und Jingle-System für ein Kulturformat.",
+      "featured": false,
+      "mediaType": "image",
+      "media": "assets/media/offene-frequenzen.svg",
+      "thumbnail": "assets/media/offene-frequenzen.svg",
+      "link": ""
+    }
+  ]
+}

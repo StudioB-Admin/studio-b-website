@@ -1,0 +1,54 @@
+backend:
+  name: git-gateway
+  branch: main
+
+local_backend: true
+media_folder: "assets/media/uploads"
+public_folder: "/assets/media/uploads"
+
+collections:
+  - name: "site"
+    label: "Website-Inhalte"
+    files:
+      - name: "site_settings"
+        label: "Texte & Kontaktdaten"
+        file: "content/site.json"
+        fields:
+          - { label: "Startseite – Überschrift", name: "homeTitle", widget: "string", hint: "HTML für Zeilenumbruch und Kursivsetzung ist möglich, z. B. Klang, der<br />Bilder <em>öffnet.</em>" }
+          - { label: "Startseite – Einleitung", name: "homeIntro", widget: "text" }
+          - label: "About – Textabsätze"
+            name: "aboutText"
+            widget: "list"
+            field: { label: "Absatz", name: "paragraph", widget: "text" }
+          - label: "Leistungen"
+            name: "services"
+            widget: "list"
+            field: { label: "Leistung", name: "service", widget: "string" }
+          - { label: "Arbeitsweise", name: "approach", widget: "text" }
+          - { label: "Kontakt-E-Mail", name: "email", widget: "string", pattern: [".+@.+\\..+", "Bitte eine gültige E-Mail-Adresse eingeben."] }
+          - { label: "Standort", name: "location", widget: "text", hint: "Zeilenumbrüche sind möglich." }
+      - name: "projects"
+        label: "Portfolio-Projekte"
+        file: "content/projects.json"
+        fields:
+          - label: "Projekte"
+            name: "projects"
+            widget: "list"
+            summary: "{{fields.title}} — {{fields.category}}"
+            fields:
+              - { label: "Titel", name: "title", widget: "string" }
+              - label: "Kategorie"
+                name: "category"
+                widget: "select"
+                options: ["Film", "Dokumentation", "Theater", "Podcast", "Audio Branding", "Andere Medien"]
+              - { label: "Jahr", name: "year", widget: "string", hint: "z. B. 2026" }
+              - { label: "Kurzbeschreibung", name: "description", widget: "text" }
+              - { label: "Auf der Startseite zeigen", name: "featured", widget: "boolean", default: false, required: false }
+              - label: "Medientyp"
+                name: "mediaType"
+                widget: "select"
+                options: ["image", "video", "audio"]
+                hint: "Bei Video oder Audio wird das Vorschaubild im Kachelraster gezeigt."
+              - { label: "Bild / Video / Audio", name: "media", widget: "file", required: false, hint: "Datei hochladen oder auswählen. Bei Bild wird diese Datei direkt angezeigt." }
+              - { label: "Vorschaubild", name: "thumbnail", widget: "image", required: false, hint: "Für Video und Audio erforderlich; idealerweise 1600 × 1100 px." }
+              - { label: "Projekt-Link", name: "link", widget: "string", required: false, hint: "Optional: Vimeo-, YouTube-, SoundCloud- oder Projektseite. Vollständige Adresse mit https:// eintragen." }

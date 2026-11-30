@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Kontakt zu STUDIO B aufnehmen." />
+    <title>Contact — STUDIO B</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+    <header class="site-header">
+      <a class="logo" href="index.html" aria-label="STUDIO B – Startseite">STUDIO <span>B</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="sr-only">Menü öffnen</span><i></i><i></i></button>
+      <nav id="primary-navigation" class="site-nav" aria-label="Hauptnavigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="works.html">Works</a><a class="is-active" href="contact.html">Contact</a></nav>
+    </header>
+    <main id="main">
+      <section class="page-intro section-pad contact-intro"><p class="eyebrow">Kontakt</p><h1>Los geht’s.<br /><em>Erzählen</em> Sie uns davon.</h1><p>Ob erste Idee oder konkretes Briefing: Schreiben Sie uns ein paar Zeilen.</p></section>
+      <section class="contact-layout section-pad section-line">
+        <!-- Netlify verarbeitet das Formular beim Deployment automatisch. -->
+        <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="thank-you.html">
+          <input type="hidden" name="form-name" value="contact" />
+          <p class="hidden-field"><label>Bitte nicht ausfüllen: <input name="bot-field" /></label></p>
+          <div class="form-row"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required /></div>
+          <div class="form-row"><label for="email">E-Mail</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+          <div class="form-row"><label for="project">Worum geht es?</label><select id="project" name="project"><option>Film / Serie</option><option>Dokumentation</option><option>Theater / Performance</option><option>Podcast</option><option>Anderes Projekt</option></select></div>
+          <div class="form-row"><label for="message">Nachricht</label><textarea id="message" name="message" rows="5" required></textarea></div>
+          <button class="button submit-button" type="submit">Nachricht senden <span aria-hidden="true">↗</span></button>
+        </form>
+        <aside class="contact-aside"><p class="eyebrow">Direkt</p><a id="contact-email" href="mailto:hello@studiob.example">hello@studiob.example</a><p class="aside-spacer">Für Anfragen, Kollaborationen<br />und ein erstes Kennenlernen.</p><p class="eyebrow">Standort</p><p id="contact-location">Berlin, Deutschland<br />und remote</p></aside>
+      </section>
+    </main>
+    <footer class="site-footer"><a class="logo" href="index.html">STUDIO <span>B</span></a><p>© <span data-year></span> STUDIO B</p><a href="mailto:hello@studiob.example">hello@studiob.example</a></footer>
+    <script src="assets/js/main.js" defer></script>
+  </body>
+</html>
