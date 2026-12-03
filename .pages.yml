@@ -1,0 +1,95 @@
+media:
+  input: assets/media
+  output: assets/media
+
+content:
+  - name: site_settings
+    label: Texte & Kontaktdaten
+    path: content/site.json
+    type: file
+    fields:
+      - name: homeTitle
+        label: Startseite – Überschrift
+        type: string
+        description: "HTML für Zeilenumbruch und Kursivsetzung möglich, z. B. Klang, der<br />Bilder <em>öffnet.</em>"
+      - name: homeIntro
+        label: Startseite – Einleitung
+        type: text
+      - name: aboutText
+        label: About – Textabsätze
+        type: text
+        list: true
+      - name: services
+        label: Leistungen
+        type: string
+        list: true
+      - name: approach
+        label: Arbeitsweise
+        type: text
+      - name: email
+        label: Kontakt-E-Mail
+        type: string
+      - name: location
+        label: Standort
+        type: text
+
+  - name: projects
+    label: Portfolio-Projekte
+    path: content/projects.json
+    type: file
+    fields:
+      - name: projects
+        label: Projekte
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title} — {fields.category}"
+        fields:
+          - name: title
+            label: Titel
+            type: string
+          - name: category
+            label: Kategorie
+            type: select
+            options:
+              values:
+                - Film
+                - Dokumentation
+                - Theater
+                - Podcast
+                - Audio Branding
+                - Andere Medien
+          - name: year
+            label: Jahr
+            type: string
+            description: "z. B. 2026"
+          - name: description
+            label: Kurzbeschreibung
+            type: text
+          - name: featured
+            label: Auf der Startseite zeigen
+            type: boolean
+            default: false
+          - name: mediaType
+            label: Medientyp
+            type: select
+            default: image
+            options:
+              values:
+                - image
+                - video
+                - audio
+            description: "Bei Video oder Audio wird das Vorschaubild im Kachelraster gezeigt."
+          - name: media
+            label: Bild / Video / Audio
+            type: file
+            description: "Datei hochladen oder aus assets/media auswählen."
+          - name: thumbnail
+            label: Vorschaubild
+            type: image
+            description: "Für Video und Audio erforderlich; idealerweise 1600 × 1100 px."
+          - name: link
+            label: Projekt-Link
+            type: string
+            description: "Optional: Vollständige Adresse mit https:// eintragen."
