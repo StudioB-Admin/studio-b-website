@@ -32,6 +32,18 @@ content:
       - name: location
         label: Standort
         type: text
+      - name: imprint
+        label: Impressum
+        type: rich-text
+        options:
+          format: html
+        description: "Pflichtangaben nach § 5 DDG (Name, Anschrift, Kontakt, ggf. USt-IdNr.)"
+      - name: privacy
+        label: Datenschutzerklärung
+        type: rich-text
+        options:
+          format: html
+        description: "Hinweise zur Datenverarbeitung, Hosting (GitHub Pages) und Kontaktaufnahme"
 
   - name: projects
     label: Portfolio-Projekte
