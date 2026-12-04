@@ -229,3 +229,16 @@ h1 em, h2 em, .display-copy em { font-family: Georgia, serif; font-weight: 400; 
     position: static;
   }
 }
+/* 1. Obere Hero-Leiste (Berlin / Verfügbar für Projekte) ausblenden */
+.hero-meta {
+  display: none !important;
+}
+
+/* 2. Abstand zwischen Eyebrow und H1 auf Unterseiten an Startseite angleichen */
+.page-intro .eyebrow {
+  margin-bottom: 14px !important;
+}
+.page-intro h1 {
+  margin-top: 0 !important;
+}
+
