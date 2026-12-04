@@ -254,18 +254,13 @@ h1 em, h2 em, .display-copy em { font-family: Georgia, serif; font-weight: 400; 
   line-height: 1.55 !important;
   max-width: 580px;
 }
-/* Schriftkonzept Test: Nur Serife + Monospace, Akzente in gerader Serife mit hellerem Grau */
-body {
-  font-family: var(--serif) !important;
-}
-
+/* Schriftkonzept: Manrope + DM Mono, Akzente in gerader Manrope mit hellerem Grau */
 em,
 h1 em,
 h2 em,
 .display-copy em {
-  font-family: var(--serif) !important;
+  font-family: var(--sans) !important;
   font-style: normal !important;
   font-weight: inherit !important;
   color: #8a8a86 !important;
 }
-
