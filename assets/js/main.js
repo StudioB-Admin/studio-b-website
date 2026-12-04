@@ -96,3 +96,8 @@ if (privacy && site.privacy) privacy.innerHTML = site.privacy;
     if (grid) grid.innerHTML = '<p class="no-projects">Projekte konnten nicht geladen werden. Bitte die Seite über einen lokalen Webserver oder eine Veröffentlichung öffnen.</p>';
   });
 })();
+document.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
+  const url = new URL(link.href);
+  url.searchParams.set("v", Date.now());
+  link.href = url.toString();
+});
