@@ -244,13 +244,14 @@ h1 em, h2 em, .display-copy em { font-family: Georgia, serif; font-weight: 400; 
   margin-top: 0 !important;
 }
 
-/* 3. Einleitungstexte (Startseite, About & Unterseiten) harmonisch angleichen */
+/* 3. Einleitungstexte auf die ursprüngliche Größe der Unterseiten angleichen */
 #home-intro,
 .lead-stack,
 .hero-lead,
 .page-lead,
 .page-intro p:not(.eyebrow) {
-  font-size: clamp(17px, 1.35vw, 20px) !important;
+  font-size: clamp(15px, 1.15vw, 18px) !important;
   line-height: 1.55 !important;
-  max-width: 620px;
+  max-width: 580px;
 }
+
