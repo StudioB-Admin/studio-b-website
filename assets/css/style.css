@@ -237,7 +237,7 @@ h1 em, h2 em, .display-copy em { font-family: Georgia, serif; font-weight: 400; 
 /* 2. Abstand zwischen Eyebrow und H1 auf Startseite & Unterseiten exakt angleichen */
 .hero .eyebrow,
 .page-intro .eyebrow {
-  margin-bottom: 20px !important;
+  margin-bottom: 24px !important;
 }
 .hero h1,
 .page-intro h1 {
