@@ -254,14 +254,18 @@ h1 em, h2 em, .display-copy em { font-family: Georgia, serif; font-weight: 400; 
   line-height: 1.55 !important;
   max-width: 580px;
 }
-/* Schriftkonzept vereinfachen: Alle Akzente (em) komplett ohne Kursiv und Grau */
+/* Schriftkonzept Test: Nur Serife + Monospace, Akzente in gerader Serife mit hellerem Grau */
+body {
+  font-family: var(--serif) !important;
+}
+
 em,
 h1 em,
 h2 em,
 .display-copy em {
-  font-family: inherit !important;
+  font-family: var(--serif) !important;
   font-style: normal !important;
   font-weight: inherit !important;
-  color: inherit !important;
+  color: #8a8a86 !important;
 }
 
