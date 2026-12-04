@@ -245,10 +245,10 @@ h1 em, h2 em, .display-copy em { font-family: Georgia, serif; font-weight: 400; 
 }
 
 /* 3. Einleitungstexte (Startseite, About & Unterseiten) harmonisch angleichen */
+#home-intro,
 .lead-stack,
 .hero-lead,
 .page-lead,
-.hero p:not(.eyebrow),
 .page-intro p:not(.eyebrow) {
   font-size: clamp(17px, 1.35vw, 20px) !important;
   line-height: 1.55 !important;
