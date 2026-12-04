@@ -244,11 +244,11 @@ h1 em, h2 em, .display-copy em { font-family: Georgia, serif; font-weight: 400; 
   margin-top: 0 !important;
 }
 
-/* 3. About-Text feiner und leichter gestalten */
-.lead-stack {
-  font-size: clamp(18px, 1.5vw, 22px) !important;
+/* 3. Einleitungstexte (Startseite, About & Unterseiten) harmonisch angleichen */
+.lead-stack,
+.hero-lead,
+.page-lead {
+  font-size: clamp(17px, 1.35vw, 20px) !important;
   line-height: 1.55 !important;
-  max-width: 640px;
+  max-width: 620px;
 }
-
-
