@@ -34,13 +34,11 @@
     if (email && site.email) { email.textContent = site.email; email.href = `mailto:${site.email}`; }
     if (location && site.location) location.innerHTML = escapeHtml(site.location).replace(/\n/g, "<br />");
     document.querySelectorAll('.site-footer a[href^="mailto:"]').forEach(link => { if (site.email) { link.href = `mailto:${site.email}`; link.textContent = site.email; } });
-  }
 const imprint = $("#legal-imprint");
 const privacy = $("#legal-privacy");
 if (imprint && site.imprint) imprint.innerHTML = site.imprint;
 if (privacy && site.privacy) privacy.innerHTML = site.privacy;
-
-
+}
 
 
   function projectVisual(project) {
