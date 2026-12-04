@@ -1,47 +1,58 @@
 <!doctype html>
 <html lang="de">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Über STUDIO B – Musik und Sound Design für Medien." />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Impressum &amp; Datenschutz — STUDIO B</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="assets/css/style.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
     <header class="site-header">
-      <a class="logo" href="index.html" aria-label="STUDIO B – Startseite">STUDIO <span>B</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="sr-only">Menü öffnen</span><i></i><i></i></button>
-      <nav id="primary-navigation" class="site-nav" aria-label="Hauptnavigation"><a href="index.html">Home</a><a class="is-active" href="about.html">About</a><a href="works.html">Works</a><a href="contact.html">Contact</a></nav>
+      <a class="logo" href="index.html">STUDIO <span>B</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü öffnen">
+        <i></i><i></i>
+      </button>
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="works.html">Works</a>
+        <a href="contact.html">Contact</a>
+      </nav>
     </header>
 
-    <main id="main"><section class="page-header">
-  <p class="eyebrow">Rechtliches / STUDIO B</p>
-  <h1>Impressum &amp; <em>Datenschutz.</em></h1>
-</section>
+    <main id="main">
+      <section class="page-intro section-pad">
+        <p class="eyebrow">Rechtliches / STUDIO B</p>
+        <h1>Impressum &amp;<br /><em>Datenschutz.</em></h1>
+      </section>
 
-<section class="content-section" id="impressum">
-  <h2>Impressum</h2>
-  <div id="legal-imprint"></div>
-</section>
+      <section class="legal-section section-pad section-line" id="impressum">
+        <div class="legal-label">
+          <p class="eyebrow">01 / Pflichtangaben</p>
+          <h2>Impressum</h2>
+        </div>
+        <div class="legal-body" id="legal-imprint"></div>
+      </section>
 
-<section class="content-section" id="datenschutz">
-  <h2>Datenschutzerklärung</h2>
-  <div id="legal-privacy"></div>
-</section>
-</main>
+      <section class="legal-section section-pad section-line" id="datenschutz">
+        <div class="legal-label">
+          <p class="eyebrow">02 / DSGVO</p>
+          <h2>Datenschutz</h2>
+        </div>
+        <div class="legal-body" id="legal-privacy"></div>
+      </section>
+    </main>
 
-<footer class="site-footer" style="align-items: flex-start;">
-  <a class="logo" href="index.html">STUDIO <span>B</span></a>
-  <div style="display: flex; flex-direction: column; align-items: center; gap: 0.4rem; text-align: center;">
-    <p style="margin: 0;">© <span data-year></span> STUDIO B</p>
-    <a href="legal.html">Impressum &amp; Datenschutz</a>
-  </div>
-  <a href="mailto:hello@studiob.example">hello@studiob.example</a>
-</footer>
+    <footer class="site-footer" style="align-items: flex-start;">
+      <a class="logo" href="index.html">STUDIO <span>B</span></a>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 0.4rem; text-align: center;">
+        <p style="margin: 0;">© <span data-year></span> STUDIO B</p>
+        <a href="legal.html">Impressum &amp; Datenschutz</a>
+      </div>
+      <a href="mailto:hello@studiob-audio.de">hello@studiob-audio.de</a>
+    </footer>
 
     <script src="assets/js/main.js" defer></script>
   </body>
