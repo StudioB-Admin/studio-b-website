@@ -254,3 +254,15 @@ h1 em, h2 em, .display-copy em { font-family: Georgia, serif; font-weight: 400; 
   line-height: 1.55 !important;
   max-width: 580px;
 }
+
+/* Hintergrundbild für die Startseite */
+.hero-with-bg {
+  background-image: 
+    linear-gradient(rgba(15, 15, 15, 0.55), rgba(15, 15, 15, 0.65)),
+    url('images/hero-bg.jpg'); /* Pfad ggf. an deinen Bilder-Ordner anpassen */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh; /* Sorgt dafür, dass das Bild den gesamten Bildschirm füllt */
+  color: #ffffff;    /* Macht den Text auf dem dunklen Hintergrund weiß */
+}
