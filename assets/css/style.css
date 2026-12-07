@@ -356,7 +356,7 @@ html {
   color: var(--acid);
   border-radius: 50%;
   font-size: 16px;          /* Passend zum größeren Kreis (vorher 14px) */
-  font-weight: 750;         /* Hält das "B" im kleinen Kreis gestochen scharf */
+  font-weight: 800;         /* Hält das "B" im kleinen Kreis gestochen scharf */
   letter-spacing: 0;
   line-height: 1;
   vertical-align: baseline;
