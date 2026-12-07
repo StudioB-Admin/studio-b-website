@@ -331,3 +331,44 @@ html {
   color: var(--acid);
   transform: translateX(-50%) translateY(4px);
 }
+
+/* Logo: einheitlich zentriert & leicht vergrößert */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--sans);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -1.6px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.logo span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  margin-left: 0;
+  background: var(--ink);
+  color: var(--acid);
+  border-radius: 50%;
+  font-size: 14px;
+  letter-spacing: -0.5px;
+  line-height: 1;
+  vertical-align: baseline;
+}
+
+@media (max-width: 720px) {
+  .logo {
+    font-size: 21px;
+  }
+  .logo span {
+    width: 22px;
+    height: 22px;
+    font-size: 13px;
+  }
+}
+
