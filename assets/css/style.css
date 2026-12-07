@@ -259,7 +259,7 @@ h1 em, h2 em, .display-copy em { font-family: Georgia, serif; font-weight: 400; 
 .hero-with-bg {
   background-image: 
     linear-gradient(rgba(15, 15, 15, 0.55), rgba(15, 15, 15, 0.65)),
-    url('images/hero-bg.jpg'); /* Pfad ggf. an deinen Bilder-Ordner anpassen */
+    url('../../images/hero-bg.jpg'); /* Pfad ggf. an deinen Bilder-Ordner anpassen */
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
