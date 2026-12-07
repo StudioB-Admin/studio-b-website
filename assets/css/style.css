@@ -255,35 +255,42 @@ h1 em, h2 em, .display-copy em { font-family: Georgia, serif; font-weight: 400; 
   max-width: 580px;
 }
 
-/* Hintergrundbild für die Startseite */
-.hero-with-bg {
-  background-image: 
-    linear-gradient(rgba(15, 15, 15, 0.55), rgba(15, 15, 15, 0.65)),
-    url('../../images/hero-bg.jpg'); /* Pfad ggf. an deinen Bilder-Ordner anpassen */
+/* 1. Einheitliche Höhe und Zentrierung für alle drei Bild-Header */
+.hero-with-bg,
+.about-with-bg,
+.works-with-bg {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  min-height: 100vh; /* Sorgt dafür, dass das Bild den gesamten Bildschirm füllt */
-  color: #ffffff;    /* Macht den Text auf dem dunklen Hintergrund weiß */
+  min-height: 75vh; /* Mittelweg: 75% der Bildschirmhöhe (bei Bedarf auf 70vh oder 80vh anpassen) */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Zentriert den Text schön mittig im Bild */
+  color: #ffffff;
 }
-/* Hintergrundbild für die About-Seite */
+
+/* 2. Die jeweiligen Hintergrundbilder */
+.hero-with-bg {
+  background-image: 
+    linear-gradient(rgba(15, 15, 15, 0.55), rgba(15, 15, 15, 0.65)),
+    url('../../images/hero-bg.jpg');
+}
+
 .about-with-bg {
   background-image: 
     linear-gradient(rgba(15, 15, 15, 0.55), rgba(15, 15, 15, 0.65)),
     url('../../images/about-bg.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  color: #ffffff;
 }
 
-/* Hintergrundbild für die Works-Seite */
 .works-with-bg {
   background-image: 
     linear-gradient(rgba(15, 15, 15, 0.55), rgba(15, 15, 15, 0.65)),
     url('../../images/works-bg.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  color: #ffffff;
+}
+
+/* 3. Dachzeilen (.eyebrow) auf den dunklen Bildern besser lesbar machen */
+.hero-with-bg .eyebrow,
+.about-with-bg .eyebrow,
+.works-with-bg .eyebrow {
+  color: rgba(255, 255, 255, 0.78); /* Helles, leicht transparentes Weiß – gut lesbar, aber dezenter als #ffffff */
 }
