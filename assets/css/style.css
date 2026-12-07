@@ -332,15 +332,15 @@ html {
   transform: translateX(-50%) translateY(4px);
 }
 
-/* Logo: einheitlich zentriert & leicht vergrößert */
+/* Logo: schlankere Schrift & minimal größerer B-Kreis */
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   font-family: var(--sans);
   font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -1.6px;
+  font-weight: 600;         /* Schlanker als 800 (alternativ 700, falls 600 zu fein wirkt) */
+  letter-spacing: -1.1px;   /* Etwas luftiger, passend zur schlankeren Schrift */
   line-height: 1;
   white-space: nowrap;
 }
@@ -349,14 +349,15 @@ html {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 25px;
-  height: 25px;
+  width: 28px;              /* Minimal größer (vorher 25px) */
+  height: 28px;
   margin-left: 0;
   background: var(--ink);
   color: var(--acid);
   border-radius: 50%;
-  font-size: 14px;
-  letter-spacing: -0.5px;
+  font-size: 16px;          /* Passend zum größeren Kreis (vorher 14px) */
+  font-weight: 700;         /* Hält das "B" im kleinen Kreis gestochen scharf */
+  letter-spacing: 0;
   line-height: 1;
   vertical-align: baseline;
 }
@@ -366,9 +367,10 @@ html {
     font-size: 21px;
   }
   .logo span {
-    width: 22px;
-    height: 22px;
-    font-size: 13px;
+    width: 25px;
+    height: 25px;
+    font-size: 14px;
   }
 }
+
 
