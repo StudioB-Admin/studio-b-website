@@ -339,7 +339,7 @@ html {
   gap: 6px;
   font-family: var(--sans);
   font-size: 24px;
-  font-weight: 600;         /* Schlanker als 800 (alternativ 700, falls 600 zu fein wirkt) */
+  font-weight: 700;         /* Schlanker als 800 (alternativ 700, falls 600 zu fein wirkt) */
   letter-spacing: -1.1px;   /* Etwas luftiger, passend zur schlankeren Schrift */
   line-height: 1;
   white-space: nowrap;
