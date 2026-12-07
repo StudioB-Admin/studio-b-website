@@ -259,21 +259,29 @@ h1 em, h2 em, .display-copy em { font-family: Georgia, serif; font-weight: 400; 
 html {
   scroll-behavior: smooth;
 }
-
-/* 1. Volle Bildschirmhöhe (dynamisch für Desktop & Mobile) */
+/* 1. Dynamische Bildschirmhöhe für alle drei Bildbereiche */
 .hero-with-bg,
 .about-with-bg,
 .works-with-bg {
-  position: relative; /* Wichtig, damit der Pfeil unten mittig positioniert werden kann */
+  position: relative;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  min-height: 100vh;  /* Fallback für sehr alte Browser */
-  min-height: 100svh; /* Dynamische volle Bildschirmhöhe (perfekt für Smartphones & Tablets) */
+  min-height: calc(100vh - 88px);
+  min-height: calc(100svh - 88px);
   display: flex;
   flex-direction: column;
   justify-content: center;
   color: #ffffff;
+}
+
+@media (max-width: 720px) {
+  .hero-with-bg,
+  .about-with-bg,
+  .works-with-bg {
+    min-height: calc(100vh - 70px);
+    min-height: calc(100svh - 70px);
+  }
 }
 
 /* 2. Die jeweiligen Hintergrundbilder */
@@ -305,10 +313,10 @@ html {
 /* 4. Scroll-Pfeil mittig am unteren Bildschirmrand */
 .scroll-down-arrow {
   position: absolute;
-  bottom: 28px;
+  bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
-  color: rgba(255, 255, 255, 0.78);
+  color: #ffffff;
   text-decoration: none;
   display: flex;
   align-items: center;
@@ -316,35 +324,10 @@ html {
   width: 44px;
   height: 44px;
   transition: color 0.25s ease, transform 0.25s ease;
-  z-index: 10;
+  z-index: 20;
 }
 
 .scroll-down-arrow:hover {
-  color: #ffffff;
-  transform: translateX(-50%) translateY(4px); /* Bewegt sich beim Drüberfahren leicht nach unten */
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-.scroll-down-arrow {
-  position: absolute;
-  bottom: 28px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: rgba(255, 255, 255, 0.78);
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  transition: color 0.25s ease, transform 0.25s ease;
-  z-index: 10;
-}
-
-.scroll-down-arrow:hover {
-  color: #ffffff;
+  color: var(--acid);
   transform: translateX(-50%) translateY(4px);
 }
