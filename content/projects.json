@@ -1,13 +1,14 @@
 {
   "projects": [
     {
-      "title": "Marienborn",
+      "title": "Brueder Selke - Marienborn",
       "category": "Andere Medien",
       "year": "2021",
       "description": "Mixing & Mastering",
       "featured": true,
       "mediaType": "audio",
       "media": "assets/media/BS_Marienborn.avif",
+      "thumbnail": "assets/media/BS_Marienborn.avif",
       "link": "https://bruederselke.bandcamp.com/album/marienborn"
     },
     {
