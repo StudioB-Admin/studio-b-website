@@ -12,14 +12,15 @@
       "link": "https://bruederselke.bandcamp.com/album/marienborn"
     },
     {
-      "title": "Zwischen den Zeilen",
-      "category": "Podcast",
-      "year": "2024",
-      "description": "Musikalisches Konzept und Audioproduktion für eine Gesprächsreihe.",
+      "title": "Brueder Selke - Belka & Strelka",
+      "category": "Andere Medien",
+      "year": "2023",
+      "description": "Mixing",
       "featured": true,
-      "mediaType": "image",
-      "media": "assets/media/zwischen-den-zeilen.svg",
-      "thumbnail": "assets/media/zwischen-den-zeilen.svg"
+      "mediaType": "audio",
+      "media": "assets/media/BS_BelkaStrelka.jpg",
+      "thumbnail": "assets/media/BS_BelkaStrelka.jpg",
+      "link": "https://bruederselke.bandcamp.com/album/belka-strelka"
     },
     {
       "title": "Die letzte Schicht",
