@@ -23,14 +23,15 @@
       "link": "https://bruederselke.bandcamp.com/album/belka-strelka"
     },
     {
-      "title": "Die letzte Schicht",
-      "category": "Dokumentation",
-      "year": "2023",
-      "description": "Komposition und Sound Design für einen Dokumentarfilm.",
+      "title": "Brueder Selke - QP",
+      "category": "Andere Medien",
+      "year": "2021",
+      "description": "Mixing & Mastering",
       "featured": true,
-      "mediaType": "image",
-      "media": "assets/media/die-letzte-schicht.svg",
-      "thumbnail": "assets/media/die-letzte-schicht.svg"
+      "mediaType": "audio",
+      "media": "assets/media/BS_QP.avif",
+      "thumbnail": "assets/media/BS_QP.avif",
+      "link": "https://bruederselke.bandcamp.com/album/qp"
     },
     {
       "title": "Waldstück",
