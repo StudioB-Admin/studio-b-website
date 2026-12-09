@@ -34,14 +34,14 @@
       "link": "https://bruederselke.bandcamp.com/album/qp"
     },
     {
-      "title": "Waldstück",
-      "category": "Theater",
+      "title": "Brueder Selke - Stimmen in Prague",
+      "category": "Andere Medien",
       "year": "2023",
-      "description": "Komposition für eine Performance im Stadtraum.",
-      "featured": false,
-      "mediaType": "image",
-      "media": "assets/media/waldstueck.svg",
-      "thumbnail": "assets/media/waldstueck.svg"
+      "description": "Mixing",
+      "featured": true,
+      "mediaType": "audio",
+      "media": "assets/media/BS_Stimmen.jpg",
+      "link": "https://bruederselke.bandcamp.com/album/stimmen-in-prague"
     },
     {
       "title": "Offene Frequenzen",
