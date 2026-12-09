@@ -1,15 +1,14 @@
 {
   "projects": [
     {
-      "title": "Nachtfalter",
-      "category": "Film",
-      "year": "2024",
-      "description": "Originalmusik & Sound Design für einen Kurzfilm.",
+      "title": "Marienborn",
+      "category": "Andere Medien",
+      "year": "2021",
+      "description": "Mixing & Mastering",
       "featured": true,
-      "mediaType": "image",
-      "media": "assets/media/nachtfalter.svg",
-      "thumbnail": "assets/media/nachtfalter.svg",
-      "link": ""
+      "mediaType": "audio",
+      "media": "assets/media/BS_Marienborn.avif",
+      "link": "https://bruederselke.bandcamp.com/album/marienborn"
     },
     {
       "title": "Zwischen den Zeilen",
@@ -19,8 +18,7 @@
       "featured": true,
       "mediaType": "image",
       "media": "assets/media/zwischen-den-zeilen.svg",
-      "thumbnail": "assets/media/zwischen-den-zeilen.svg",
-      "link": ""
+      "thumbnail": "assets/media/zwischen-den-zeilen.svg"
     },
     {
       "title": "Die letzte Schicht",
@@ -30,8 +28,7 @@
       "featured": true,
       "mediaType": "image",
       "media": "assets/media/die-letzte-schicht.svg",
-      "thumbnail": "assets/media/die-letzte-schicht.svg",
-      "link": ""
+      "thumbnail": "assets/media/die-letzte-schicht.svg"
     },
     {
       "title": "Waldstück",
@@ -41,8 +38,7 @@
       "featured": false,
       "mediaType": "image",
       "media": "assets/media/waldstueck.svg",
-      "thumbnail": "assets/media/waldstueck.svg",
-      "link": ""
+      "thumbnail": "assets/media/waldstueck.svg"
     },
     {
       "title": "Offene Frequenzen",
@@ -52,8 +48,7 @@
       "featured": false,
       "mediaType": "image",
       "media": "assets/media/offene-frequenzen.svg",
-      "thumbnail": "assets/media/offene-frequenzen.svg",
-      "link": ""
+      "thumbnail": "assets/media/offene-frequenzen.svg"
     }
   ]
 }
