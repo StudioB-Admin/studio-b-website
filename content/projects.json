@@ -41,6 +41,7 @@
       "featured": true,
       "mediaType": "audio",
       "media": "assets/media/BS_Stimmen.jpg",
+      "thumbnail": "assets/media/BS_Stimmen.jpg",
       "link": "https://bruederselke.bandcamp.com/album/stimmen-in-prague"
     },
     {
