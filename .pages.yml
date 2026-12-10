@@ -72,9 +72,10 @@ content:
             label: Titel
             type: string
           - name: category
-            label: Kategorie
+            label: Kategorien
             type: select
             options:
+              multiple: true
               creatable: true
               values:
                 - Film
@@ -87,7 +88,7 @@ content:
                 - Film Scoring
                 - Audio Post Production
                 - Music Production
-            description: "Wähle eine Kategorie aus oder tippe eine neue ein und drücke Enter."
+            description: "Wähle eine oder mehrere Kategorien aus (oder tippe eine neue ein und drücke Enter)."
           - name: year
             label: Jahr
             type: string
@@ -121,3 +122,4 @@ content:
             label: Projekt-Link
             type: string
             description: "Optional: Vollständige Adresse mit https:// eintragen."
+

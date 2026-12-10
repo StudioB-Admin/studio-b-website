@@ -40,10 +40,17 @@
     if (privacy && site.privacy) privacy.innerHTML = site.privacy;
   }
 
+  function getProjectCategories(project) {
+    if (Array.isArray(project.category)) return project.category.filter(Boolean);
+    if (typeof project.category === "string" && project.category.trim()) return [project.category.trim()];
+    return [];
+  }
+
   function projectVisual(project) {
     const source = project.mediaType === "image" ? project.media : (project.thumbnail || project.media);
     const media = source ? `<img class="work-card-image" src="${escapeHtml(source)}" alt="${escapeHtml(project.title)}" loading="lazy" />` : "";
-    return `<div class="work-card-visual">${media}<p class="work-card-type">${escapeHtml(project.category)}</p><p class="project-year">${escapeHtml(project.year)}</p></div>`;
+    const categoryLabel = getProjectCategories(project).join(" · ");
+    return `<div class="work-card-visual">${media}<p class="work-card-type">${escapeHtml(categoryLabel)}</p><p class="project-year">${escapeHtml(project.year)}</p></div>`;
   }
 
   function projectCard(project) {
@@ -66,11 +73,11 @@
     const filters = $("#project-filters");
     const empty = $("#no-projects");
     if (!grid || !filters) return;
-    const projectCategories = projects.map(project => project.category).filter(Boolean);
+    const projectCategories = projects.flatMap(getProjectCategories);
     const categories = [...new Set([...(Array.isArray(siteCategories) ? siteCategories : []), ...projectCategories])];
     filters.insertAdjacentHTML("beforeend", categories.map(category => `<button class="filter-button" data-filter="${escapeHtml(category)}">${escapeHtml(category)}</button>`).join(""));
     const draw = category => {
-      const showing = category === "all" ? projects : projects.filter(project => project.category === category);
+      const showing = category === "all" ? projects : projects.filter(project => getProjectCategories(project).includes(category));
       grid.innerHTML = showing.map(projectCard).join("");
       empty.hidden = showing.length > 0;
     };
@@ -85,14 +92,17 @@
 
   Promise.all([
     fetch("content/site.json").then(response => response.ok ? response.json() : Promise.reject(response)),
-    fetch("content/projects.json").then(response => response.ok ? response.json() : Promise.reject(response))
-  ]).then(([site, projectData]) => {
+    fetch("content/projects.json").then(response => response.ok ? response.json() : Promise.reject(response)),
+    fetch("content/categories.json").then(response => response.ok ? response.json() : { items: [] }).catch(() => ({ items: [] }))
+  ]).then(([site, projectData, categoryData]) => {
     applySiteContent(site);
     const projects = Array.isArray(projectData.projects) ? projectData.projects : [];
+    const savedCategories = Array.isArray(categoryData.items) ? categoryData.items : (site.categories || []);
     renderFeatured(projects);
-    renderWorks(projects, site.categories);
+    renderWorks(projects, savedCategories);
   }).catch(() => {
     const grid = $("#projects-grid");
     if (grid) grid.innerHTML = '<p class="no-projects">Projects could not be loaded. Please open the site via a local web server or live deployment.</p>';
   });
 })();
+
