@@ -1,18 +1,17 @@
 {
   "projects": [
     {
-      "title": "Brueder Selke - Marienborn",
+      "title": "Brueder Selke - Stimmen in Prague",
       "category": [
-        "Mixing",
-        "Mastering"
+        "Mixing"
       ],
-      "year": "2022",
-      "description": "Mixing & Mastering",
+      "year": "2023",
+      "description": "Mixing",
       "featured": true,
       "mediaType": "audio",
-      "media": "assets/media/BS_Marienborn.avif",
-      "thumbnail": "assets/media/BS_Marienborn.avif",
-      "link": "https://bruederselke.bandcamp.com/album/marienborn"
+      "media": "assets/media/BS_Stimmen.jpg",
+      "thumbnail": "assets/media/BS_Stimmen.jpg",
+      "link": "https://bruederselke.bandcamp.com/album/stimmen-in-prague"
     },
     {
       "title": "Brueder Selke - Belka & Strelka",
@@ -28,6 +27,20 @@
       "link": "https://bruederselke.bandcamp.com/album/belka-strelka"
     },
     {
+      "title": "Brueder Selke - Marienborn",
+      "category": [
+        "Mixing",
+        "Mastering"
+      ],
+      "year": "2022",
+      "description": "Mixing & Mastering",
+      "featured": true,
+      "mediaType": "audio",
+      "media": "assets/media/BS_Marienborn.avif",
+      "thumbnail": "assets/media/BS_Marienborn.avif",
+      "link": "https://bruederselke.bandcamp.com/album/marienborn"
+    },
+    {
       "title": "Brueder Selke - QP",
       "category": [
         "Mixing",
@@ -40,19 +53,6 @@
       "media": "assets/media/BS_QP.avif",
       "thumbnail": "assets/media/BS_QP.avif",
       "link": "https://bruederselke.bandcamp.com/album/qp"
-    },
-    {
-      "title": "Brueder Selke - Stimmen in Prague",
-      "category": [
-        "Mixing"
-      ],
-      "year": "2023",
-      "description": "Mixing",
-      "featured": true,
-      "mediaType": "audio",
-      "media": "assets/media/BS_Stimmen.jpg",
-      "thumbnail": "assets/media/BS_Stimmen.jpg",
-      "link": "https://bruederselke.bandcamp.com/album/stimmen-in-prague"
     }
   ]
 }
