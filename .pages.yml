@@ -23,11 +23,6 @@ content:
         label: Leistungen
         type: string
         list: true
-      - name: categories
-        label: Works – Filter-Kategorien
-        type: string
-        list: true
-        description: "Lege hier die Namen und Reihenfolge der Filter-Buttons auf der Works-Seite fest (z. B. Film, Documentary, Theatre, Podcast, Sound Design)."
       - name: approach
         label: Arbeitsweise
         type: text
@@ -50,6 +45,16 @@ content:
           format: html
         description: "Hinweise zur Datenverarbeitung, Hosting (GitHub Pages) und Kontaktaufnahme"
 
+  - name: categories
+    label: Filter-Kategorien
+    path: content/categories.json
+    type: file
+    fields:
+      - name: items
+        label: Kategorien (Reihenfolge = Anzeige auf Works-Seite)
+        type: string
+        list: true
+
   - name: projects
     label: Portfolio-Projekte
     path: content/projects.json
@@ -68,8 +73,21 @@ content:
             type: string
           - name: category
             label: Kategorie
-            type: string
-            description: "Exakt wie bei den Filter-Kategorien schreiben (z. B. Film, Documentary, Theatre, Podcast, Sound Design)."
+            type: select
+            options:
+              creatable: true
+              values:
+                - Film
+                - Documentary
+                - Theatre
+                - Podcast
+                - Mixing
+                - Mastering
+                - Sound Design
+                - Film Scoring
+                - Audio Post Production
+                - Music Production
+            description: "Wähle eine Kategorie aus oder tippe eine neue ein und drücke Enter."
           - name: year
             label: Jahr
             type: string
