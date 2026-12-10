@@ -14,7 +14,7 @@ collections:
         label: "Texte & Kontaktdaten"
         file: "content/site.json"
         fields:
-          - { label: "Startseite – Überschrift", name: "homeTitle", widget: "string", hint: "HTML für Zeilenumbruch und Kursivsetzung ist möglich, z. B. Klang, der<br />Bilder <em>öffnet.</em>" }
+          - { label: "Startseite – Überschrift", name: "homeTitle", widget: "string", hint: "HTML für Zeilenumbruch und Kursivsetzung ist möglich, z. B. It’s all about<br /><em>listening.</em>" }
           - { label: "Startseite – Einleitung", name: "homeIntro", widget: "text" }
           - label: "About – Textabsätze"
             name: "aboutText"
@@ -24,6 +24,12 @@ collections:
             name: "services"
             widget: "list"
             field: { label: "Leistung", name: "service", widget: "string" }
+          - label: "Works – Filter-Kategorien"
+            name: "categories"
+            widget: "list"
+            required: false
+            hint: "Lege hier die Reihenfolge und Namen der Filter-Buttons auf der Works-Seite fest (z. B. Film, Documentary, Theatre, Podcast, Sound Design)."
+            field: { label: "Kategorie", name: "category", widget: "string" }
           - { label: "Arbeitsweise", name: "approach", widget: "text" }
           - { label: "Kontakt-E-Mail", name: "email", widget: "string", pattern: [".+@.+\\..+", "Bitte eine gültige E-Mail-Adresse eingeben."] }
           - { label: "Standort", name: "location", widget: "text", hint: "Zeilenumbrüche sind möglich." }
@@ -37,10 +43,7 @@ collections:
             summary: "{{fields.title}} — {{fields.category}}"
             fields:
               - { label: "Titel", name: "title", widget: "string" }
-              - label: "Kategorie"
-                name: "category"
-                widget: "select"
-                options: ["Film", "Dokumentation", "Theater", "Podcast", "Audio Branding", "Andere Medien"]
+              - { label: "Kategorie", name: "category", widget: "string", hint: "Exakt wie bei den Filter-Kategorien schreiben (z. B. Film, Documentary, Theatre, Podcast, Sound Design)." }
               - { label: "Jahr", name: "year", widget: "string", hint: "z. B. 2026" }
               - { label: "Kurzbeschreibung", name: "description", widget: "text" }
               - { label: "Auf der Startseite zeigen", name: "featured", widget: "boolean", default: false, required: false }

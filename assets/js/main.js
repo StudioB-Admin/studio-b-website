@@ -61,12 +61,13 @@
     target.innerHTML = projects.filter(project => project.featured).slice(0, 3).map(projectCard).join("");
   }
 
-  function renderWorks(projects) {
+  function renderWorks(projects, siteCategories = []) {
     const grid = $("#projects-grid");
     const filters = $("#project-filters");
     const empty = $("#no-projects");
     if (!grid || !filters) return;
-    const categories = [...new Set(projects.map(project => project.category).filter(Boolean))];
+    const projectCategories = projects.map(project => project.category).filter(Boolean);
+    const categories = [...new Set([...(Array.isArray(siteCategories) ? siteCategories : []), ...projectCategories])];
     filters.insertAdjacentHTML("beforeend", categories.map(category => `<button class="filter-button" data-filter="${escapeHtml(category)}">${escapeHtml(category)}</button>`).join(""));
     const draw = category => {
       const showing = category === "all" ? projects : projects.filter(project => project.category === category);
@@ -89,7 +90,7 @@
     applySiteContent(site);
     const projects = Array.isArray(projectData.projects) ? projectData.projects : [];
     renderFeatured(projects);
-    renderWorks(projects);
+    renderWorks(projects, site.categories);
   }).catch(() => {
     const grid = $("#projects-grid");
     if (grid) grid.innerHTML = '<p class="no-projects">Projects could not be loaded. Please open the site via a local web server or live deployment.</p>';
