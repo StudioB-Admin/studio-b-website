@@ -2,6 +2,10 @@
   "projects": [
     {
       "title": "Brueder Selke - Marienborn",
+      "category": [
+        "Mixing",
+        "Mastering"
+      ],
       "year": "2022",
       "description": "Mixing & Mastering",
       "featured": true,
@@ -12,7 +16,9 @@
     },
     {
       "title": "Brueder Selke - Belka & Strelka",
-      "category": "Andere Medien",
+      "category": [
+        "Mixing"
+      ],
       "year": "2023",
       "description": "Mixing",
       "featured": true,
@@ -23,7 +29,10 @@
     },
     {
       "title": "Brueder Selke - QP",
-      "category": "Andere Medien",
+      "category": [
+        "Mixing",
+        "Mastering"
+      ],
       "year": "2021",
       "description": "Mixing & Mastering",
       "featured": true,
@@ -34,7 +43,9 @@
     },
     {
       "title": "Brueder Selke - Stimmen in Prague",
-      "category": "Andere Medien",
+      "category": [
+        "Mixing"
+      ],
       "year": "2023",
       "description": "Mixing",
       "featured": true,
@@ -42,16 +53,6 @@
       "media": "assets/media/BS_Stimmen.jpg",
       "thumbnail": "assets/media/BS_Stimmen.jpg",
       "link": "https://bruederselke.bandcamp.com/album/stimmen-in-prague"
-    },
-    {
-      "title": "Offene Frequenzen",
-      "category": "Audio Branding",
-      "year": "2022",
-      "description": "Audio-Identität und Jingle-System für ein Kulturformat.",
-      "featured": false,
-      "mediaType": "image",
-      "media": "assets/media/offene-frequenzen.svg",
-      "thumbnail": "assets/media/offene-frequenzen.svg"
     }
   ]
 }
