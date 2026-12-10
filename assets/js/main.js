@@ -34,16 +34,15 @@
     if (email && site.email) { email.textContent = site.email; email.href = `mailto:${site.email}`; }
     if (location && site.location) location.innerHTML = escapeHtml(site.location).replace(/\n/g, "<br />");
     document.querySelectorAll('.site-footer a[href^="mailto:"]').forEach(link => { if (site.email) { link.href = `mailto:${site.email}`; link.textContent = site.email; } });
-const imprint = $("#legal-imprint");
-const privacy = $("#legal-privacy");
-if (imprint && site.imprint) imprint.innerHTML = site.imprint;
-if (privacy && site.privacy) privacy.innerHTML = site.privacy;
-}
-
+    const imprint = $("#legal-imprint");
+    const privacy = $("#legal-privacy");
+    if (imprint && site.imprint) imprint.innerHTML = site.imprint;
+    if (privacy && site.privacy) privacy.innerHTML = site.privacy;
+  }
 
   function projectVisual(project) {
     const source = project.mediaType === "image" ? project.media : (project.thumbnail || project.media);
-    const media = source ? `<img class="work-card-image" src="${escapeHtml(source)}" alt="" loading="lazy" />` : "";
+    const media = source ? `<img class="work-card-image" src="${escapeHtml(source)}" alt="${escapeHtml(project.title)}" loading="lazy" />` : "";
     return `<div class="work-card-visual">${media}<p class="work-card-type">${escapeHtml(project.category)}</p><p class="project-year">${escapeHtml(project.year)}</p></div>`;
   }
 
@@ -93,6 +92,6 @@ if (privacy && site.privacy) privacy.innerHTML = site.privacy;
     renderWorks(projects);
   }).catch(() => {
     const grid = $("#projects-grid");
-    if (grid) grid.innerHTML = '<p class="no-projects">Projekte konnten nicht geladen werden. Bitte die Seite über einen lokalen Webserver oder eine Veröffentlichung öffnen.</p>';
+    if (grid) grid.innerHTML = '<p class="no-projects">Projects could not be loaded. Please open the site via a local web server or live deployment.</p>';
   });
 })();

@@ -3,21 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="STUDIO B – MUSIC · SOUND DESIGN · MIXING" />
-    <title>STUDIO B — Musik & Sound Design</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/css/style.css?v=11" />
+    <title>STUDIO B — Music, Sound Design &amp; Mixing Studio in Dresden</title>
+    <meta name="description" content="STUDIO B is a Dresden-based studio for music and sound works. Composition, soundscapes, mixing, and post production for film, theater, podcasts, and independent releases." />
+    <link rel="canonical" href="https://studiob-audio.de" />
+    <meta property="og:title" content="STUDIO B — Music &amp; Sound Design" />
+    <meta property="og:description" content="Dresden-based studio for composition, soundscapes, mixing, and audio post production." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://studiob-audio.de" />
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link href="https://googleapis.com" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/style.css?v=12" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "STUDIO B",
+        "url": "https://studiob-audio.de",
+        "email": "hello@studiob-audio.de",
+        "description": "Dresden-based studio for music composition, sound design, mixing, and audio post production for film, theater, podcasts, and independent music releases.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Dresden",
+          "addressCountry": "DE"
+        },
+        "areaServed": ["Dresden", "Germany", "Worldwide"]
+      }
+    </script>
   </head>
   <body class="page-home">
-    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="logo" href="index.html" aria-label="STUDIO B – Startseite">STUDIO <span>B</span></a>
+      <a class="logo" href="index.html" aria-label="STUDIO B – Home">STUDIO <span>B</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
-        <span class="sr-only">Menü öffnen</span><i></i><i></i>
+        <span class="sr-only">Open menu</span><i></i><i></i>
       </button>
-      <nav id="primary-navigation" class="site-nav" aria-label="Hauptnavigation">
+      <nav id="primary-navigation" class="site-nav" aria-label="Main navigation">
         <a class="is-active" href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="works.html">Works</a>
@@ -27,11 +48,10 @@
 
     <main id="main">
       <section class="hero hero-with-bg section-pad">
-        <div class="hero-meta"><span>Berlin / überall</span><span class="live-dot">Verfügbar für Projekte</span></div>
         <div class="hero-copy">
           <p class="eyebrow">Music · Sound Design · Mixing</p>
-          <h1 id="home-title">Klang, der<br />Bilder <em>öffnet.</em></h1>
-          <p id="home-intro" class="hero-intro">STUDIO B entwickelt musikalische Identitäten und erzählerische Klangwelten für bewegte Bilder, Räume und Stimmen.</p>
+          <h1 id="home-title">It’s all about<br /><em>listening.</em></h1>
+          <p id="home-intro" class="hero-intro">STUDIO B is a Dresden-based studio for music and sound works. We handle composition, soundscapes, mixing and post production for film, theater, podcasts, and independent music releases.</p>
         </div>
         <div class="hero-footer">
           <a class="arrow-link" href="works.html">Selected works <span aria-hidden="true">↘</span></a>
@@ -54,7 +74,10 @@
       </section>
 
       <section class="selected-work section-pad section-line">
-        <div class="section-heading"><p class="eyebrow">02 / SELECTED WORKS</p><a class="text-link" href="works.html">All projects <span aria-hidden="true">→</span></a></div>
+        <div class="section-heading">
+          <p class="eyebrow">02 / SELECTED WORKS</p>
+          <a class="text-link" href="works.html">All projects <span aria-hidden="true">→</span></a>
+        </div>
         <div id="featured-projects" class="featured-grid" aria-live="polite"></div>
       </section>
 
@@ -67,13 +90,13 @@
       </section>
     </main>
 
-    <footer class="site-footer" style="align-items: flex-start;">
+    <footer class="site-footer">
       <a class="logo" href="index.html">STUDIO <span>B</span></a>
-      <div style="display: flex; flex-direction: column; align-items: center; gap: 0.4rem; text-align: center;">
-        <p style="margin: 0;">© <span data-year></span> STUDIO B</p>
+      <div class="footer-center">
+        <p>© <span data-year></span> STUDIO B</p>
         <a href="legal.html">Imprint &amp; Privacy</a>
       </div>
-      <a href="mailto:hello@studiob.example">hello@studiob-audio.de</a>
+      <a href="mailto:hello@studiob-audio.de">hello@studiob-audio.de</a>
     </footer>
 
     <script src="assets/js/main.js" defer></script>

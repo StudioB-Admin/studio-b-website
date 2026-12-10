@@ -3,55 +3,89 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="STUDIO B - MUSIC · SOUND DESIGN · MIXING" />
-    <title>Contact — STUDIO B</title>
+    <title>Contact — STUDIO B | Music &amp; Sound Design Studio Dresden</title>
+    <meta name="description" content="Get in touch with STUDIO B in Dresden for original scores, sound design, mixing, and audio post production." />
+    <link rel="canonical" href="https://studiob-audio.de" />
+    <meta property="og:title" content="Contact — STUDIO B" />
+    <meta property="og:description" content="Whether you need a complete score, sound design, or a final mix—let us know what you’re working on." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://studiob-audio.de" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/css/style.css?v=11" />
+    <link rel="stylesheet" href="assets/css/style.css?v=12" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="logo" href="index.html" aria-label="STUDIO B – Startseite">STUDIO <span>B</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="sr-only">Menü öffnen</span><i></i><i></i></button>
-      <nav id="primary-navigation" class="site-nav" aria-label="Hauptnavigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="works.html">Works</a><a class="is-active" href="contact.html">Contact</a></nav>
+      <a class="logo" href="index.html" aria-label="STUDIO B – Home">STUDIO <span>B</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="sr-only">Open menu</span><i></i><i></i>
+      </button>
+      <nav id="primary-navigation" class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="works.html">Works</a>
+        <a class="is-active" href="contact.html">Contact</a>
+      </nav>
     </header>
+
     <main id="main">
-      <section class="page-intro section-pad contact-intro"><p class="eyebrow">03 / CONTACT</p><h1>Send over<br />a <em>note.</em></h1><p>Whether you need a complete score, sound design, or a final mix—let us know what you’re working on and what your timeline looks like.</p></section>
+      <section class="page-intro section-pad contact-intro">
+        <p class="eyebrow">03 / CONTACT</p>
+        <h1>Send over<br />a <em>note.</em></h1>
+        <p>Whether you need a complete score, sound design, or a final mix—let us know what you’re working on and what your timeline looks like.</p>
+      </section>
+
       <section class="contact-layout section-pad section-line">
-        <!-- Netlify verarbeitet das Formular beim Deployment automatisch. -->
         <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="thank-you.html">
           <input type="hidden" name="form-name" value="contact" />
-          <p class="hidden-field"><label>Bitte nicht ausfüllen: <input name="bot-field" /></label></p>
-          <div class="form-row"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required /></div>
-          <div class="form-row"><label for="email">E-Mail</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+          <p class="hidden-field"><label>Don’t fill this out: <input name="bot-field" /></label></p>
           <div class="form-row">
-<label for="project">Project type</label>
-<select id="project" name="project">
-<option>Film / Series</option>
-<option>Commercial / Brand</option>
-<option>Documentation</option>
-<option>Theatre / Performance</option>
-<option>Podcast</option>
-<option>Mixing / Post Production</option>
-<option>Other / General Inquiry</option>
-</select></div>
-          <div class="form-row"><label for="message">Message</label><textarea id="message" name="message" rows="5" required></textarea></div>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="form-row">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="form-row">
+            <label for="project">Project type</label>
+            <select id="project" name="project">
+              <option>Film / Series</option>
+              <option>Commercial / Brand</option>
+              <option>Documentary</option>
+              <option>Theatre / Performance</option>
+              <option>Podcast</option>
+              <option>Mixing / Post Production</option>
+              <option>Other / General Inquiry</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
           <button class="button submit-button" type="submit">send message <span aria-hidden="true">↗</span></button>
         </form>
-        <aside class="contact-aside"><p class="eyebrow">direct</p><a id="contact-email" href="mailto:hello@studiob-audio.de">hello@studiob-audio.de</a><p class="aside-spacer">For inquiries, collaborations,<br />and a first chat.</p><p class="eyebrow">location</p><p id="contact-location">Dresden, Deutschland<br />and remote</p></aside>
+
+        <aside class="contact-aside">
+          <p class="eyebrow">direct</p>
+          <a id="contact-email" href="mailto:hello@studiob-audio.de">hello@studiob-audio.de</a>
+          <p class="aside-spacer">For inquiries, collaborations,<br />and a first chat.</p>
+          <p class="eyebrow">location</p>
+          <p id="contact-location">Dresden, Germany<br />and remote</p>
+        </aside>
       </section>
     </main>
- 
-<footer class="site-footer" style="align-items: flex-start;">
-  <a class="logo" href="index.html">STUDIO <span>B</span></a>
-  <div style="display: flex; flex-direction: column; align-items: center; gap: 0.4rem; text-align: center;">
-    <p style="margin: 0;">© <span data-year></span> STUDIO B</p>
-    <a href="legal.html">Imprint &amp; Privacy</a>
-  </div>
-  <a href="mailto:hello@studiob.example">hello@studiob.example</a>
-</footer>
+
+    <footer class="site-footer">
+      <a class="logo" href="index.html">STUDIO <span>B</span></a>
+      <div class="footer-center">
+        <p>© <span data-year></span> STUDIO B</p>
+        <a href="legal.html">Imprint &amp; Privacy</a>
+      </div>
+      <a href="mailto:hello@studiob-audio.de">hello@studiob-audio.de</a>
+    </footer>
 
     <script src="assets/js/main.js" defer></script>
   </body>
