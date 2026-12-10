@@ -1,48 +1,48 @@
 {
   "projects": [
     {
-      "title": "Nachtfalter",
-      "category": "Film",
-      "year": "2024",
-      "description": "Originalmusik & Sound Design für einen Kurzfilm.",
+      "title": "Brueder Selke - Marienborn",
+      "category": "Andere Medien",
+      "year": "2022",
+      "description": "Mixing & Mastering",
       "featured": true,
-      "mediaType": "image",
-      "media": "assets/media/nachtfalter.svg",
-      "thumbnail": "assets/media/nachtfalter.svg",
-      "link": ""
+      "mediaType": "audio",
+      "media": "assets/media/BS_Marienborn.avif",
+      "thumbnail": "assets/media/BS_Marienborn.avif",
+      "link": "https://bruederselke.bandcamp.com/album/marienborn"
     },
     {
-      "title": "Zwischen den Zeilen",
-      "category": "Podcast",
-      "year": "2024",
-      "description": "Musikalisches Konzept und Audioproduktion für eine Gesprächsreihe.",
-      "featured": true,
-      "mediaType": "image",
-      "media": "assets/media/zwischen-den-zeilen.svg",
-      "thumbnail": "assets/media/zwischen-den-zeilen.svg",
-      "link": ""
-    },
-    {
-      "title": "Die letzte Schicht",
-      "category": "Dokumentation",
+      "title": "Brueder Selke - Belka & Strelka",
+      "category": "Andere Medien",
       "year": "2023",
-      "description": "Komposition und Sound Design für einen Dokumentarfilm.",
+      "description": "Mixing",
       "featured": true,
-      "mediaType": "image",
-      "media": "assets/media/die-letzte-schicht.svg",
-      "thumbnail": "assets/media/die-letzte-schicht.svg",
-      "link": ""
+      "mediaType": "audio",
+      "media": "assets/media/BS_BelkaStrelka.jpg",
+      "thumbnail": "assets/media/BS_BelkaStrelka.jpg",
+      "link": "https://bruederselke.bandcamp.com/album/belka-strelka"
     },
     {
-      "title": "Waldstück",
-      "category": "Theater",
+      "title": "Brueder Selke - QP",
+      "category": "Andere Medien",
+      "year": "2021",
+      "description": "Mixing & Mastering",
+      "featured": true,
+      "mediaType": "audio",
+      "media": "assets/media/BS_QP.avif",
+      "thumbnail": "assets/media/BS_QP.avif",
+      "link": "https://bruederselke.bandcamp.com/album/qp"
+    },
+    {
+      "title": "Brueder Selke - Stimmen in Prague",
+      "category": "Andere Medien",
       "year": "2023",
-      "description": "Komposition für eine Performance im Stadtraum.",
-      "featured": false,
-      "mediaType": "image",
-      "media": "assets/media/waldstueck.svg",
-      "thumbnail": "assets/media/waldstueck.svg",
-      "link": ""
+      "description": "Mixing",
+      "featured": true,
+      "mediaType": "audio",
+      "media": "assets/media/BS_Stimmen.jpg",
+      "thumbnail": "assets/media/BS_Stimmen.jpg",
+      "link": "https://bruederselke.bandcamp.com/album/stimmen-in-prague"
     },
     {
       "title": "Offene Frequenzen",
@@ -52,8 +52,7 @@
       "featured": false,
       "mediaType": "image",
       "media": "assets/media/offene-frequenzen.svg",
-      "thumbnail": "assets/media/offene-frequenzen.svg",
-      "link": ""
+      "thumbnail": "assets/media/offene-frequenzen.svg"
     }
   ]
 }
