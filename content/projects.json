@@ -1,40 +1,10 @@
 {
   "projects": [
     {
-      "title": "Brueder Selke - Marienborn",
-      "year": "2022",
-      "description": "Mixing & Mastering",
-      "featured": true,
-      "mediaType": "audio",
-      "media": "assets/media/BS_Marienborn.avif",
-      "thumbnail": "assets/media/BS_Marienborn.avif",
-      "link": "https://bruederselke.bandcamp.com/album/marienborn"
-    },
-    {
-      "title": "Brueder Selke - Belka & Strelka",
-      "category": "Andere Medien",
-      "year": "2023",
-      "description": "Mixing",
-      "featured": true,
-      "mediaType": "audio",
-      "media": "assets/media/BS_BelkaStrelka.jpg",
-      "thumbnail": "assets/media/BS_BelkaStrelka.jpg",
-      "link": "https://bruederselke.bandcamp.com/album/belka-strelka"
-    },
-    {
-      "title": "Brueder Selke - QP",
-      "category": "Andere Medien",
-      "year": "2021",
-      "description": "Mixing & Mastering",
-      "featured": true,
-      "mediaType": "audio",
-      "media": "assets/media/BS_QP.avif",
-      "thumbnail": "assets/media/BS_QP.avif",
-      "link": "https://bruederselke.bandcamp.com/album/qp"
-    },
-    {
       "title": "Brueder Selke - Stimmen in Prague",
-      "category": "Andere Medien",
+      "category": [
+        "Mixing"
+      ],
       "year": "2023",
       "description": "Mixing",
       "featured": true,
@@ -44,14 +14,45 @@
       "link": "https://bruederselke.bandcamp.com/album/stimmen-in-prague"
     },
     {
-      "title": "Offene Frequenzen",
-      "category": "Audio Branding",
+      "title": "Brueder Selke - Belka & Strelka",
+      "category": [
+        "Mixing"
+      ],
+      "year": "2023",
+      "description": "Mixing",
+      "featured": true,
+      "mediaType": "audio",
+      "media": "assets/media/BS_BelkaStrelka.jpg",
+      "thumbnail": "assets/media/BS_BelkaStrelka.jpg",
+      "link": "https://bruederselke.bandcamp.com/album/belka-strelka"
+    },
+    {
+      "title": "Brueder Selke - Marienborn",
+      "category": [
+        "Mixing",
+        "Mastering"
+      ],
       "year": "2022",
-      "description": "Audio-Identität und Jingle-System für ein Kulturformat.",
-      "featured": false,
-      "mediaType": "image",
-      "media": "assets/media/offene-frequenzen.svg",
-      "thumbnail": "assets/media/offene-frequenzen.svg"
+      "description": "Mixing & Mastering",
+      "featured": true,
+      "mediaType": "audio",
+      "media": "assets/media/BS_Marienborn.avif",
+      "thumbnail": "assets/media/BS_Marienborn.avif",
+      "link": "https://bruederselke.bandcamp.com/album/marienborn"
+    },
+    {
+      "title": "Brueder Selke - QP",
+      "category": [
+        "Mixing",
+        "Mastering"
+      ],
+      "year": "2021",
+      "description": "Mixing & Mastering",
+      "featured": true,
+      "mediaType": "audio",
+      "media": "assets/media/BS_QP.avif",
+      "thumbnail": "assets/media/BS_QP.avif",
+      "link": "https://bruederselke.bandcamp.com/album/qp"
     }
   ]
 }
