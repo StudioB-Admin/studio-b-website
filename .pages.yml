@@ -11,7 +11,7 @@ content:
       - name: homeTitle
         label: Startseite – Überschrift
         type: string
-        description: "HTML für Zeilenumbruch und Kursivsetzung möglich, z. B. Klang, der<br />Bilder <em>öffnet.</em>"
+        description: "HTML für Zeilenumbruch und Kursivsetzung möglich, z. B. It’s all about<br /><em>listening.</em>"
       - name: homeIntro
         label: Startseite – Einleitung
         type: text
@@ -23,6 +23,11 @@ content:
         label: Leistungen
         type: string
         list: true
+      - name: categories
+        label: Works – Filter-Kategorien
+        type: string
+        list: true
+        description: "Lege hier die Namen und Reihenfolge der Filter-Buttons auf der Works-Seite fest (z. B. Film, Documentary, Theatre, Podcast, Sound Design)."
       - name: approach
         label: Arbeitsweise
         type: text
@@ -63,15 +68,8 @@ content:
             type: string
           - name: category
             label: Kategorie
-            type: select
-            options:
-              values:
-                - Film
-                - Dokumentation
-                - Theater
-                - Podcast
-                - Audio Branding
-                - Andere Medien
+            type: string
+            description: "Exakt wie bei den Filter-Kategorien schreiben (z. B. Film, Documentary, Theatre, Podcast, Sound Design)."
           - name: year
             label: Jahr
             type: string
