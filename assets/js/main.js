@@ -96,7 +96,12 @@
     const grid = $("#projects-grid");
     const filters = $("#project-filters");
     const empty = $("#no-projects");
+    const showMoreWrap = $("#show-more-wrap");
+    const showMoreBtn = $("#show-more-button");
     if (!grid || !filters) return;
+
+    const INITIAL_LIMIT = 10;
+    let isExpanded = false;
 
     const uniqueMap = new Map();
     projects.flatMap(getAllProjectCategories).forEach(cat => {
@@ -127,17 +132,30 @@
     };
 
     const draw = () => {
-      const showing = selectedFilters.size === 0
+      const matching = selectedFilters.size === 0
         ? projects
         : projects.filter(project => {
             const projCats = getAllProjectCategories(project).map(c => c.toLowerCase());
             return [...selectedFilters].every(activeKey => projCats.includes(activeKey));
           });
-      grid.innerHTML = showing.map(projectCard).join("");
-      empty.hidden = showing.length > 0;
+
+      const visible = isExpanded ? matching : matching.slice(0, INITIAL_LIMIT);
+      grid.innerHTML = visible.map(projectCard).join("");
+      empty.hidden = matching.length > 0;
+
+      if (showMoreWrap) {
+        showMoreWrap.hidden = isExpanded || matching.length <= INITIAL_LIMIT;
+      }
     };
 
     draw();
+
+    if (showMoreBtn) {
+      showMoreBtn.onclick = () => {
+        isExpanded = true;
+        draw();
+      };
+    }
 
     filters.onclick = event => {
       const button = event.target.closest("[data-filter]");
@@ -153,6 +171,7 @@
           selectedFilters.add(key);
         }
       }
+      isExpanded = false;
       syncButtons();
       draw();
     };
