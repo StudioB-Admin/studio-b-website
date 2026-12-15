@@ -108,6 +108,20 @@
       "link": "https://bruederselke.bandcamp.com/album/qp"
     },
     {
+      "title": "Starting with Fragments",
+      "category": [
+        "Documentary",
+        "Sound Design",
+        "Audio Post Production"
+      ],
+      "year": "2019",
+      "featured": false,
+      "mediaType": "image",
+      "media": "assets/media/Starting_With_Fragments.png",
+      "thumbnail": "assets/media/Starting_With_Fragments.png",
+      "link": "https://sonar.film/films/starting-with-fragments/"
+    },
+    {
       "title": "Die Mission der Lifeline",
       "category": [
         "Documentary",
@@ -122,17 +136,17 @@
       "link": "https://www.primevideo.com/-/de/region/eu/detail/0FGH6KV8RNYBU0MB3C2UV9JZM2?xdsso=1&ref_=atv_auth_red_aft&language=de&_ssoLoop=1"
     },
     {
-      "title": "Starting with Fragments",
+      "title": "The North Drift",
       "category": [
         "Documentary",
         "Sound Design",
         "Audio Post Production"
       ],
-      "year": "2019",
+      "year": "2022",
       "featured": true,
       "mediaType": "image",
-      "media": "assets/media/Starting_With_Fragments.png",
-      "link": "https://sonar.film/films/starting-with-fragments/"
+      "thumbnail": "assets/media/The_North_Drift.png",
+      "link": "https://thenorthdrift.com/de/"
     }
   ]
 }
