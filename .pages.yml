@@ -77,18 +77,10 @@ content:
             options:
               multiple: true
               creatable: true
-              values:
-                - Film
-                - Documentary
-                - Theatre
-                - Podcast
-                - Mixing
-                - Mastering
-                - Sound Design
-                - Film Scoring
-                - Audio Post Production
-                - Music Production
-            description: "Wähle eine oder mehrere Kategorien aus (oder tippe eine neue ein und drücke Enter)."
+              collection: categories
+              value: "{items}"
+              label: "{items}"
+            description: "Wähle eine oder mehrere deiner angelegten Filter-Kategorien aus."
           - name: year
             label: Jahr
             type: string
@@ -122,4 +114,3 @@ content:
             label: Projekt-Link
             type: string
             description: "Optional: Vollständige Adresse mit https:// eintragen."
-
