@@ -74,13 +74,14 @@
     const empty = $("#no-projects");
     if (!grid || !filters) return;
 
-    const rawCategories = [
-      ...(Array.isArray(siteCategories) ? siteCategories : []),
-      ...projects.flatMap(getProjectCategories)
-    ];
+    const cleanSaved = Array.isArray(siteCategories)
+      ? siteCategories.map(c => String(c || "").trim()).filter(Boolean)
+      : [];
+
+    const sourceList = cleanSaved.length > 0 ? cleanSaved : projects.flatMap(getProjectCategories);
 
     const uniqueMap = new Map();
-    rawCategories.forEach(cat => {
+    sourceList.forEach(cat => {
       const clean = String(cat || "").trim();
       if (!clean) return;
       const key = clean.toLowerCase();
@@ -116,7 +117,9 @@
   ]).then(([site, projectData, categoryData]) => {
     applySiteContent(site);
     const projects = Array.isArray(projectData.projects) ? projectData.projects : [];
-    const savedCategories = Array.isArray(categoryData.items) ? categoryData.items : (site.categories || []);
+    const savedCategories = (Array.isArray(categoryData.items) && categoryData.items.length > 0)
+      ? categoryData.items
+      : (site.categories || []);
     renderFeatured(projects);
     renderWorks(projects, savedCategories);
   }).catch(() => {
