@@ -65,7 +65,10 @@
   function renderFeatured(projects) {
     const target = $("#featured-projects");
     if (!target) return;
-    target.innerHTML = projects.filter(project => project.featured).slice(0, 3).map(projectCard).join("");
+    const featured = projects.filter(project => project.featured);
+    const rest = projects.filter(project => !project.featured);
+    const selection = [...featured, ...rest].slice(0, 4);
+    target.innerHTML = selection.map(projectCard).join("");
   }
 
   function renderWorks(projects, siteCategories = []) {
@@ -105,4 +108,3 @@
     if (grid) grid.innerHTML = '<p class="no-projects">Projects could not be loaded. Please open the site via a local web server or live deployment.</p>';
   });
 })();
-
