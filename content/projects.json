@@ -144,6 +144,19 @@
       "media": "assets/media/The_North_Drift.png",
       "thumbnail": "assets/media/The_North_Drift.png",
       "link": "https://thenorthdrift.com/de/"
+    },
+    {
+      "title": "Edward Sikorski - Basic Colors",
+      "category": [
+        "Music Production",
+        "Mixing"
+      ],
+      "year": "2021",
+      "featured": false,
+      "mediaType": "image",
+      "media": "assets/media/ES_Basic_Colors.png",
+      "thumbnail": "assets/media/ES_Basic_Colors.png",
+      "link": "https://edwardsikorski.bandcamp.com/album/basic-colours"
     }
   ]
 }
