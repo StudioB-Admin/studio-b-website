@@ -2,10 +2,13 @@
   "projects": [
     {
       "title": "Der Schacht - Fussball. Kultur. Erzgebirge. ",
-      "category": [
+      "workType": [
         "Music Production",
         "Sound Design",
         "Audio Post Production"
+      ],
+      "projectType": [
+        "Podcast"
       ],
       "year": "2025",
       "description": "Podcast",
@@ -17,9 +20,12 @@
     },
     {
       "title": "Brueder Selke - Notation 2",
-      "category": [
+      "workType": [
         "Mixing",
         "Mastering"
+      ],
+      "projectType": [
+        "Album / EP / Single"
       ],
       "year": "2026",
       "description": "LP",
@@ -30,9 +36,12 @@
     },
     {
       "title": "Brueder Selke - Notation 1",
-      "category": [
+      "workType": [
         "Mixing",
         "Mastering"
+      ],
+      "projectType": [
+        "Album / EP / Single"
       ],
       "year": "2026",
       "description": "LP",
@@ -44,8 +53,11 @@
     },
     {
       "title": "Brueder Selke - Stimmen in Prague",
-      "category": [
+      "workType": [
         "Mixing"
+      ],
+      "projectType": [
+        "Album / EP / Single"
       ],
       "year": "2023",
       "description": "LP",
@@ -57,8 +69,11 @@
     },
     {
       "title": "Brueder Selke - Belka & Strelka",
-      "category": [
+      "workType": [
         "Mixing"
+      ],
+      "projectType": [
+        "Album / EP / Single"
       ],
       "year": "2023",
       "description": "LP",
@@ -70,23 +85,24 @@
     },
     {
       "title": "Jonas Deichmann: Das Limit bin nur ich",
-      "category": [
-        "Sound Design",
-        "Audio Post Production"
-      ],
       "year": "2023",
       "description": "Documentary",
       "featured": true,
       "mediaType": "image",
       "media": "assets/media/JD_Limit.jpg",
       "thumbnail": "assets/media/JD_Limit.jpg",
-      "link": "https://www.primevideo.com/-/de/detail/0K5NTGDS0B60OO88OXIPRJV25T"
+      "link": "https://www.primevideo.com/-/de/detail/0K5NTGDS0B60OO88OXIPRJV25T",
+      "workType": [],
+      "projectType": []
     },
     {
       "title": "Brueder Selke - Marienborn",
-      "category": [
+      "workType": [
         "Mixing",
         "Mastering"
+      ],
+      "projectType": [
+        "Album / EP / Single"
       ],
       "year": "2022",
       "description": "LP",
@@ -98,9 +114,12 @@
     },
     {
       "title": "Brueder Selke - QP",
-      "category": [
+      "workType": [
         "Mixing",
         "Mastering"
+      ],
+      "projectType": [
+        "Album / EP / Single"
       ],
       "year": "2021",
       "description": "EP",
@@ -112,9 +131,13 @@
     },
     {
       "title": "Starting with Fragments",
-      "category": [
+      "workType": [
         "Sound Design",
         "Audio Post Production"
+      ],
+      "projectType": [
+        "Film",
+        "Documentary"
       ],
       "year": "2019",
       "description": "Documentary",
@@ -126,9 +149,13 @@
     },
     {
       "title": "Die Mission der Lifeline",
-      "category": [
+      "workType": [
         "Sound Design",
         "Audio Post Production"
+      ],
+      "projectType": [
+        "Film",
+        "Documentary"
       ],
       "year": "2019",
       "description": "Documentary",
@@ -140,9 +167,13 @@
     },
     {
       "title": "Globetrotter - EOFT Trailer",
-      "category": [
+      "workType": [
         "Sound Design",
         "Audio Post Production"
+      ],
+      "projectType": [
+        "Film",
+        "Commercial / Brand"
       ],
       "year": "2022",
       "description": "Commercial / Brand",
@@ -154,9 +185,13 @@
     },
     {
       "title": "The North Drift",
-      "category": [
+      "workType": [
         "Sound Design",
         "Audio Post Production"
+      ],
+      "projectType": [
+        "Film",
+        "Documentary"
       ],
       "year": "2022",
       "description": "Documentary",
@@ -168,11 +203,14 @@
     },
     {
       "title": "SachsenEnergie - Werbespot",
-      "category": [
+      "workType": [
         "Film Scoring",
-        "Music Production",
         "Sound Design",
         "Audio Post Production"
+      ],
+      "projectType": [
+        "Film",
+        "Commercial / Brand"
       ],
       "year": "2021",
       "description": "Commercial / Brand",
@@ -184,8 +222,11 @@
     },
     {
       "title": "Die Wand",
-      "category": [
+      "workType": [
         "Music Production"
+      ],
+      "projectType": [
+        "Theatre / Performance"
       ],
       "year": "2021",
       "description": "Theatre / Performance",
@@ -197,9 +238,12 @@
     },
     {
       "title": "Edward Sikorski - Basic Colors",
-      "category": [
+      "workType": [
         "Music Production",
         "Mixing"
+      ],
+      "projectType": [
+        "Album / EP / Single"
       ],
       "year": "2021",
       "featured": false,
@@ -210,8 +254,11 @@
     },
     {
       "title": "All das Schöne",
-      "category": [
+      "workType": [
         "Music Production"
+      ],
+      "projectType": [
+        "Theatre / Performance"
       ],
       "year": "2020",
       "description": "Theatre / Performance",
@@ -223,9 +270,13 @@
     },
     {
       "title": "ARRI - 99 Problems",
-      "category": [
+      "workType": [
         "Film Scoring",
         "Sound Design"
+      ],
+      "projectType": [
+        "Film",
+        "Commercial / Brand"
       ],
       "year": "2017",
       "description": "Commercial / Brand",
