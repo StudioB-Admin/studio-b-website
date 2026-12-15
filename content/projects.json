@@ -120,6 +120,19 @@
       "media": "assets/media/Lifeline.jpeg",
       "thumbnail": "assets/media/Lifeline.jpeg",
       "link": "https://www.primevideo.com/-/de/region/eu/detail/0FGH6KV8RNYBU0MB3C2UV9JZM2?xdsso=1&ref_=atv_auth_red_aft&language=de&_ssoLoop=1"
+    },
+    {
+      "title": "Starting with Fragments",
+      "category": [
+        "Documentary",
+        "Sound Design",
+        "Audio Post Production"
+      ],
+      "year": "2019",
+      "featured": true,
+      "mediaType": "image",
+      "media": "assets/media/Starting_With_Fragments.png",
+      "link": "https://sonar.film/films/starting-with-fragments/"
     }
   ]
 }
