@@ -1,6 +1,20 @@
 {
   "projects": [
     {
+      "title": "Der Schacht - Fussball. Kultur. Erzgebirge. ",
+      "category": [
+        "Podcast",
+        "Music Production",
+        "Audio Post Production"
+      ],
+      "year": "2025",
+      "featured": true,
+      "mediaType": "image",
+      "media": "assets/media/ZZ_Schacht.jpeg",
+      "thumbnail": "assets/media/ZZ_Schacht.jpeg",
+      "link": "https://www.ardsounds.de/sendung/der-schacht-fussball-kultur-erzgebirge/urn:ard:show:7f1ec8082d5e9263/"
+    },
+    {
       "title": "Brueder Selke - Stimmen in Prague",
       "category": [
         "Mixing"
@@ -34,7 +48,7 @@
       ],
       "year": "2022",
       "description": "Mixing & Mastering",
-      "featured": true,
+      "featured": false,
       "mediaType": "audio",
       "media": "assets/media/BS_Marienborn.avif",
       "thumbnail": "assets/media/BS_Marienborn.avif",
@@ -48,25 +62,25 @@
       ],
       "year": "2021",
       "description": "Mixing & Mastering",
-      "featured": true,
+      "featured": false,
       "mediaType": "audio",
       "media": "assets/media/BS_QP.avif",
       "thumbnail": "assets/media/BS_QP.avif",
       "link": "https://bruederselke.bandcamp.com/album/qp"
     },
     {
-      "title": "Der Schacht - Fussball. Kultur. Erzgebirge. ",
+      "title": "Die Mission der Lifeline",
       "category": [
-        "Podcast",
-        "Music Production",
+        "Documentary",
+        "Sound Design",
         "Audio Post Production"
       ],
-      "year": "2025",
+      "year": "2019",
       "featured": true,
       "mediaType": "image",
-      "media": "assets/media/ZZ_Schacht.jpeg",
-      "thumbnail": "assets/media/ZZ_Schacht.jpeg",
-      "link": "https://www.ardsounds.de/sendung/der-schacht-fussball-kultur-erzgebirge/urn:ard:show:7f1ec8082d5e9263/"
+      "media": "assets/media/Lifeline.jpeg",
+      "thumbnail": "assets/media/Lifeline.jpeg",
+      "link": "https://www.primevideo.com/-/de/region/eu/detail/0FGH6KV8RNYBU0MB3C2UV9JZM2?xdsso=1&ref_=atv_auth_red_aft&language=de&_ssoLoop=1"
     }
   ]
 }
