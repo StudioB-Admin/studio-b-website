@@ -25,7 +25,8 @@
         "Mastering"
       ],
       "projectType": [
-        "Album / EP / Single"
+        "Music Release",
+        "LP / EP"
       ],
       "year": "2026",
       "description": "LP",
@@ -41,7 +42,8 @@
         "Mastering"
       ],
       "projectType": [
-        "Album / EP / Single"
+        "Music Release",
+        "LP / EP"
       ],
       "year": "2026",
       "description": "LP",
@@ -57,7 +59,8 @@
         "Mixing"
       ],
       "projectType": [
-        "Album / EP / Single"
+        "Music Release",
+        "LP / EP"
       ],
       "year": "2023",
       "description": "LP",
@@ -73,7 +76,8 @@
         "Mixing"
       ],
       "projectType": [
-        "Album / EP / Single"
+        "Music Release",
+        "LP / EP"
       ],
       "year": "2023",
       "description": "LP",
@@ -108,7 +112,8 @@
         "Mastering"
       ],
       "projectType": [
-        "Album / EP / Single"
+        "Music Release",
+        "LP / EP"
       ],
       "year": "2022",
       "description": "LP",
@@ -125,7 +130,8 @@
         "Mastering"
       ],
       "projectType": [
-        "Album / EP / Single"
+        "Music Release",
+        "Single"
       ],
       "year": "2021",
       "description": "EP",
@@ -249,7 +255,8 @@
         "Mixing"
       ],
       "projectType": [
-        "Album / EP / Single"
+        "Music Release",
+        "LP / EP"
       ],
       "year": "2021",
       "featured": false,
