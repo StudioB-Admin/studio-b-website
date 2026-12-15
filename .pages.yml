@@ -49,10 +49,12 @@ content:
     label: Filter-Kategorien
     path: content/categories
     type: collection
+    primary: title
     fields:
       - name: title
         label: Kategoriename
         type: string
+        required: true
 
   - name: projects
     label: Portfolio-Projekte
@@ -78,6 +80,7 @@ content:
               multiple: true
               value: "{fields.title}"
               label: "{fields.title}"
+              search: title
             description: "Wähle eine oder mehrere deiner angelegten Filter-Kategorien aus."
           - name: year
             label: Jahr
