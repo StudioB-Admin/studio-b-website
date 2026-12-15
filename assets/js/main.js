@@ -65,10 +65,7 @@
   function renderFeatured(projects) {
     const target = $("#featured-projects");
     if (!target) return;
-    const featured = projects.filter(project => project.featured);
-    const rest = projects.filter(project => !project.featured);
-    const selection = [...featured, ...rest].slice(0, 4);
-    target.innerHTML = selection.map(projectCard).join("");
+    target.innerHTML = projects.filter(project => project.featured).slice(0, 3).map(projectCard).join("");
   }
 
   function renderWorks(projects, siteCategories = []) {
