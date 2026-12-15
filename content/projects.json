@@ -211,6 +211,19 @@
       "media": "assets/media/ARRI_99Problems.png",
       "thumbnail": "assets/media/ARRI_99Problems.png",
       "link": "https://www.youtube.com/watch?v=R2EWyi4Q0CI"
+    },
+    {
+      "title": "Globetrotter - EOFT Trailer",
+      "category": [
+        "Sound Design",
+        "Audio Post Production"
+      ],
+      "year": "2022",
+      "featured": false,
+      "mediaType": "image",
+      "media": "assets/media/Bildschirmfoto 2026-12-15 um 10.26.13.png",
+      "thumbnail": "assets/media/Bildschirmfoto 2026-12-15 um 10.26.13.png",
+      "link": "https://www.ravir.de/work/globetrotter"
     }
   ]
 }
