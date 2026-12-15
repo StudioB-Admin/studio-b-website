@@ -45,7 +45,6 @@
         "Mixing"
       ],
       "year": "2023",
-      "description": "Mixing",
       "featured": true,
       "mediaType": "audio",
       "media": "assets/media/BS_Stimmen.jpg",
@@ -58,7 +57,6 @@
         "Mixing"
       ],
       "year": "2023",
-      "description": "Mixing",
       "featured": false,
       "mediaType": "audio",
       "media": "assets/media/BS_BelkaStrelka.jpg",
@@ -86,7 +84,6 @@
         "Mastering"
       ],
       "year": "2022",
-      "description": "Mixing & Mastering",
       "featured": false,
       "mediaType": "audio",
       "media": "assets/media/BS_Marienborn.avif",
@@ -100,7 +97,6 @@
         "Mastering"
       ],
       "year": "2021",
-      "description": "Mixing & Mastering",
       "featured": false,
       "mediaType": "audio",
       "media": "assets/media/BS_QP.avif",
@@ -145,6 +141,7 @@
       "year": "2022",
       "featured": true,
       "mediaType": "image",
+      "media": "assets/media/The_North_Drift.png",
       "thumbnail": "assets/media/The_North_Drift.png",
       "link": "https://thenorthdrift.com/de/"
     }
