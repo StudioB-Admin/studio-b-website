@@ -134,6 +134,7 @@
     {
       "title": "Globetrotter - EOFT Trailer",
       "category": [
+        "Commercial / Brand",
         "Sound Design",
         "Audio Post Production"
       ],
@@ -161,6 +162,7 @@
     {
       "title": "SachsenEnergie - Werbespot",
       "category": [
+        "Commercial / Brand",
         "Film Scoring",
         "Sound Design",
         "Audio Post Production"
@@ -175,7 +177,7 @@
     {
       "title": "Die Wand",
       "category": [
-        "Theatre",
+        "Theatre / Performance",
         "Music Production"
       ],
       "year": "2021",
@@ -201,7 +203,7 @@
     {
       "title": "All das Schöne",
       "category": [
-        "Theatre",
+        "Theatre / Performance",
         "Music Production"
       ],
       "year": "2020",
@@ -214,9 +216,8 @@
     {
       "title": "ARRI - 99 Problems",
       "category": [
-        "Film",
-        "Film Scoring",
-        "Sound Design"
+        "Commercial / Brand",
+        "Film Scoring"
       ],
       "year": "2017",
       "featured": false,
