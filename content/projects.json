@@ -171,6 +171,19 @@
       "media": "assets/media/ARRI_99Problems.png",
       "thumbnail": "assets/media/ARRI_99Problems.png",
       "link": "https://www.youtube.com/watch?v=R2EWyi4Q0CI"
+    },
+    {
+      "title": "Die Wand",
+      "category": [
+        "Theatre",
+        "Music Production"
+      ],
+      "year": "2021",
+      "featured": true,
+      "mediaType": "image",
+      "media": "assets/media/Die_Wand.png",
+      "thumbnail": "assets/media/Die_Wand.png",
+      "link": "https://www.youtube.com/watch?v=XS_lEkAnR9I"
     }
   ]
 }
