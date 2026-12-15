@@ -1,6 +1,45 @@
 {
   "projects": [
     {
+      "title": "Der Schacht - Fussball. Kultur. Erzgebirge. ",
+      "category": [
+        "Podcast",
+        "Music Production",
+        "Audio Post Production"
+      ],
+      "year": "2025",
+      "featured": true,
+      "mediaType": "image",
+      "media": "assets/media/ZZ_Schacht.jpeg",
+      "thumbnail": "assets/media/ZZ_Schacht.jpeg",
+      "link": "https://www.ardsounds.de/sendung/der-schacht-fussball-kultur-erzgebirge/urn:ard:show:7f1ec8082d5e9263/"
+    },
+    {
+      "title": "Brueder Selke - Notation 2",
+      "category": [
+        "Mixing",
+        "Mastering"
+      ],
+      "year": "2026",
+      "featured": true,
+      "mediaType": "image",
+      "media": "assets/media/BS_Notation_2.png",
+      "link": "https://www.rieserler.de/notation-2-der-brueder-selke/"
+    },
+    {
+      "title": "Brueder Selke - Notation 1",
+      "category": [
+        "Mixing",
+        "Mastering"
+      ],
+      "year": "2026",
+      "featured": false,
+      "mediaType": "image",
+      "media": "assets/media/BS_Notation_1.jpg",
+      "thumbnail": "assets/media/BS_Notation_1.jpg",
+      "link": "https://www.rieserler.de/notation-1-der-brueder-selke/"
+    },
+    {
       "title": "Brueder Selke - Stimmen in Prague",
       "category": [
         "Mixing"
@@ -20,11 +59,25 @@
       ],
       "year": "2023",
       "description": "Mixing",
-      "featured": true,
+      "featured": false,
       "mediaType": "audio",
       "media": "assets/media/BS_BelkaStrelka.jpg",
       "thumbnail": "assets/media/BS_BelkaStrelka.jpg",
       "link": "https://bruederselke.bandcamp.com/album/belka-strelka"
+    },
+    {
+      "title": "Jonas Deichmann: Das Limit bin nur ich",
+      "category": [
+        "Documentary",
+        "Sound Design",
+        "Audio Post Production"
+      ],
+      "year": "2023",
+      "featured": true,
+      "mediaType": "image",
+      "media": "assets/media/JD_Limit.jpg",
+      "thumbnail": "assets/media/JD_Limit.jpg",
+      "link": "https://www.primevideo.com/-/de/detail/0K5NTGDS0B60OO88OXIPRJV25T"
     },
     {
       "title": "Brueder Selke - Marienborn",
@@ -34,7 +87,7 @@
       ],
       "year": "2022",
       "description": "Mixing & Mastering",
-      "featured": true,
+      "featured": false,
       "mediaType": "audio",
       "media": "assets/media/BS_Marienborn.avif",
       "thumbnail": "assets/media/BS_Marienborn.avif",
@@ -48,11 +101,52 @@
       ],
       "year": "2021",
       "description": "Mixing & Mastering",
-      "featured": true,
+      "featured": false,
       "mediaType": "audio",
       "media": "assets/media/BS_QP.avif",
       "thumbnail": "assets/media/BS_QP.avif",
       "link": "https://bruederselke.bandcamp.com/album/qp"
+    },
+    {
+      "title": "Starting with Fragments",
+      "category": [
+        "Documentary",
+        "Sound Design",
+        "Audio Post Production"
+      ],
+      "year": "2019",
+      "featured": false,
+      "mediaType": "image",
+      "media": "assets/media/Starting_With_Fragments.png",
+      "thumbnail": "assets/media/Starting_With_Fragments.png",
+      "link": "https://sonar.film/films/starting-with-fragments/"
+    },
+    {
+      "title": "Die Mission der Lifeline",
+      "category": [
+        "Documentary",
+        "Sound Design",
+        "Audio Post Production"
+      ],
+      "year": "2019",
+      "featured": true,
+      "mediaType": "image",
+      "media": "assets/media/Lifeline.jpeg",
+      "thumbnail": "assets/media/Lifeline.jpeg",
+      "link": "https://www.primevideo.com/-/de/region/eu/detail/0FGH6KV8RNYBU0MB3C2UV9JZM2?xdsso=1&ref_=atv_auth_red_aft&language=de&_ssoLoop=1"
+    },
+    {
+      "title": "The North Drift",
+      "category": [
+        "Documentary",
+        "Sound Design",
+        "Audio Post Production"
+      ],
+      "year": "2022",
+      "featured": true,
+      "mediaType": "image",
+      "thumbnail": "assets/media/The_North_Drift.png",
+      "link": "https://thenorthdrift.com/de/"
     }
   ]
 }
