@@ -146,6 +146,19 @@
       "link": "https://thenorthdrift.com/de/"
     },
     {
+      "title": "Die Wand",
+      "category": [
+        "Theatre",
+        "Music Production"
+      ],
+      "year": "2021",
+      "featured": true,
+      "mediaType": "image",
+      "media": "assets/media/Die_Wand.png",
+      "thumbnail": "assets/media/Die_Wand.png",
+      "link": "https://www.youtube.com/watch?v=XS_lEkAnR9I"
+    },
+    {
       "title": "Edward Sikorski - Basic Colors",
       "category": [
         "Music Production",
@@ -157,6 +170,19 @@
       "media": "assets/media/ES_Basic_Colors.png",
       "thumbnail": "assets/media/ES_Basic_Colors.png",
       "link": "https://edwardsikorski.bandcamp.com/album/basic-colours"
+    },
+    {
+      "title": "All das Schöne",
+      "category": [
+        "Theatre",
+        "Music Production"
+      ],
+      "year": "2020",
+      "featured": false,
+      "mediaType": "image",
+      "media": "assets/media/All_Das_Schöne.png",
+      "thumbnail": "assets/media/All_Das_Schöne.png",
+      "link": "https://www.youtube.com/watch?v=LeJ_KBDNr-s"
     },
     {
       "title": "ARRI - 99 Problems",
@@ -171,32 +197,6 @@
       "media": "assets/media/ARRI_99Problems.png",
       "thumbnail": "assets/media/ARRI_99Problems.png",
       "link": "https://www.youtube.com/watch?v=R2EWyi4Q0CI"
-    },
-    {
-      "title": "Die Wand",
-      "category": [
-        "Theatre",
-        "Music Production"
-      ],
-      "year": "2021",
-      "featured": true,
-      "mediaType": "image",
-      "media": "assets/media/Die_Wand.png",
-      "thumbnail": "assets/media/Die_Wand.png",
-      "link": "https://www.youtube.com/watch?v=XS_lEkAnR9I"
-    },
-    {
-      "title": "All das Schöne",
-      "category": [
-        "Theatre",
-        "Music Production"
-      ],
-      "year": "2020",
-      "featured": false,
-      "mediaType": "image",
-      "media": "assets/media/All_Das_Schöne.png",
-      "thumbnail": "assets/media/All_Das_Schöne.png",
-      "link": "https://www.youtube.com/watch?v=LeJ_KBDNr-s"
     }
   ]
 }
