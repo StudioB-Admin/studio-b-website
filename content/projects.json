@@ -349,6 +349,24 @@
       "media": "assets/media/ARRI_99Problems.png",
       "thumbnail": "assets/media/ARRI_99Problems.png",
       "link": "https://www.youtube.com/watch?v=R2EWyi4Q0CI"
+    },
+    {
+      "title": "DDV Stadion - Imagefilm",
+      "workType": [
+        "Film Scoring",
+        "Sound Design",
+        "Audio Post Production"
+      ],
+      "projectType": [
+        "Film",
+        "Commercial / Brand"
+      ],
+      "year": "2017",
+      "featured": false,
+      "mediaType": "image",
+      "media": "assets/media/Bildschirmfoto 2026-12-15 um 14.11.09.png",
+      "thumbnail": "assets/media/Bildschirmfoto 2026-12-15 um 14.11.09.png",
+      "link": "https://vimeo.com/344797091?fl=pl&fe=vl"
     }
   ]
 }
