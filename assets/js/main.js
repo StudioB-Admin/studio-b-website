@@ -40,17 +40,39 @@
     if (privacy && site.privacy) privacy.innerHTML = site.privacy;
   }
 
-  function getProjectCategories(project) {
-    if (Array.isArray(project.category)) return project.category.map(c => String(c || "").trim()).filter(Boolean);
-    if (typeof project.category === "string" && project.category.trim()) return [project.category.trim()];
+  function toCategoryArray(field) {
+    if (Array.isArray(field)) return field.map(c => String(c || "").trim()).filter(Boolean);
+    if (typeof field === "string" && field.trim()) return [field.trim()];
     return [];
+  }
+
+  function getWorkTypes(project) {
+    const list = toCategoryArray(project.workType);
+    return list.length > 0 ? list : toCategoryArray(project.category);
+  }
+
+  function getProjectTypes(project) {
+    return toCategoryArray(project.projectType);
+  }
+
+  function getAllProjectCategories(project) {
+    const combined = [
+      ...getWorkTypes(project),
+      ...getProjectTypes(project)
+    ];
+    const uniqueMap = new Map();
+    combined.forEach(cat => {
+      const key = cat.toLowerCase();
+      if (!uniqueMap.has(key)) uniqueMap.set(key, cat);
+    });
+    return [...uniqueMap.values()];
   }
 
   function projectVisual(project) {
     const source = project.mediaType === "image" ? project.media : (project.thumbnail || project.media);
     const media = source ? `<img class="work-card-image" src="${escapeHtml(source)}" alt="${escapeHtml(project.title)}" loading="lazy" />` : "";
-    const categoryLabel = getProjectCategories(project).join(" · ");
-    return `<div class="work-card-visual">${media}<p class="work-card-type">${escapeHtml(categoryLabel)}</p><p class="project-year">${escapeHtml(project.year)}</p></div>`;
+    const workTypeLabel = getWorkTypes(project).join(" · ");
+    return `<div class="work-card-visual">${media}<p class="work-card-type">${escapeHtml(workTypeLabel)}</p><p class="project-year">${escapeHtml(project.year)}</p></div>`;
   }
 
   function projectCard(project) {
@@ -58,7 +80,9 @@
     const tag = project.link && project.link.trim() ? "a" : "article";
     const target = project.link && /^https?:\/\//.test(project.link) ? ' target="_blank" rel="noopener noreferrer"' : "";
     const visual = projectVisual(project);
-    const content = `${visual}<div class="work-card-info"><h3>${escapeHtml(project.title)}</h3><p>${escapeHtml(project.description)}</p></div>`;
+    const projectTypeLabel = getProjectTypes(project).join(" · ");
+    const subline = projectTypeLabel ? `<p>${escapeHtml(projectTypeLabel)}</p>` : "";
+    const content = `${visual}<div class="work-card-info"><h3>${escapeHtml(project.title)}</h3>${subline}</div>`;
     return tag === "a" ? `<a class="work-card" href="${href}"${target}>${content}</a>` : `<article class="work-card">${content}</article>`;
   }
 
@@ -75,7 +99,7 @@
     if (!grid || !filters) return;
 
     const uniqueMap = new Map();
-    projects.flatMap(getProjectCategories).forEach(cat => {
+    projects.flatMap(getAllProjectCategories).forEach(cat => {
       const clean = String(cat || "").trim();
       if (!clean) return;
       const key = clean.toLowerCase();
@@ -83,24 +107,54 @@
     });
     const categories = [...uniqueMap.values()];
 
-    filters.innerHTML = `<button class="filter-button is-active" data-filter="all">All</button>` +
-      categories.map(category => `<button class="filter-button" data-filter="${escapeHtml(category)}">${escapeHtml(category)}</button>`).join("");
+    filters.innerHTML = `<button class="filter-button is-active" data-filter="all" aria-pressed="true">All</button>` +
+      categories.map(category => `<button class="filter-button" data-filter="${escapeHtml(category)}" aria-pressed="false">${escapeHtml(category)}</button>`).join("");
 
-    const draw = category => {
-      const targetKey = category.toLowerCase();
-      const showing = category === "all"
+    const selectedFilters = new Set();
+
+    const syncButtons = () => {
+      const allBtn = filters.querySelector('[data-filter="all"]');
+      if (allBtn) {
+        const isAll = selectedFilters.size === 0;
+        allBtn.classList.toggle("is-active", isAll);
+        allBtn.setAttribute("aria-pressed", String(isAll));
+      }
+      filters.querySelectorAll('.filter-button:not([data-filter="all"])').forEach(btn => {
+        const active = selectedFilters.has(btn.dataset.filter.toLowerCase());
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+    };
+
+    const draw = () => {
+      const showing = selectedFilters.size === 0
         ? projects
-        : projects.filter(project => getProjectCategories(project).some(c => c.toLowerCase() === targetKey));
+        : projects.filter(project => {
+            const projCats = getAllProjectCategories(project).map(c => c.toLowerCase());
+            return [...selectedFilters].every(activeKey => projCats.includes(activeKey));
+          });
       grid.innerHTML = showing.map(projectCard).join("");
       empty.hidden = showing.length > 0;
     };
-    draw("all");
+
+    draw();
 
     filters.onclick = event => {
       const button = event.target.closest("[data-filter]");
       if (!button) return;
-      filters.querySelectorAll(".filter-button").forEach(item => item.classList.toggle("is-active", item === button));
-      draw(button.dataset.filter);
+      const value = button.dataset.filter;
+      if (value === "all") {
+        selectedFilters.clear();
+      } else {
+        const key = value.toLowerCase();
+        if (selectedFilters.has(key)) {
+          selectedFilters.delete(key);
+        } else {
+          selectedFilters.add(key);
+        }
+      }
+      syncButtons();
+      draw();
     };
   }
 

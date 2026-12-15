@@ -45,14 +45,25 @@ content:
           format: html
         description: "Hinweise zur Datenverarbeitung, Hosting (GitHub Pages) und Kontaktaufnahme"
 
-  - name: categories
-    label: Filter-Kategorien
-    path: content/categories
+  - name: disciplines
+    label: Kategorien – Art der Arbeit
+    path: content/disciplines
     type: collection
     format: json
     fields:
       - name: title
-        label: Kategoriename
+        label: Leistung / Disziplin (z. B. Sound Design, Mixing)
+        type: string
+        required: true
+
+  - name: project_types
+    label: Kategorien – Projektart
+    path: content/project-types
+    type: collection
+    format: json
+    fields:
+      - name: title
+        label: Projektart / Format (z. B. Film, Podcast, Documentary)
         type: string
         required: true
 
@@ -67,21 +78,31 @@ content:
         list:
           collapsible:
             collapsed: true
-            summary: "{fields.title} — {fields.category}"
+            summary: "{fields.title}"
         fields:
           - name: title
             label: Titel
             type: string
-          - name: category
-            label: Kategorien
+          - name: workType
+            label: Art der Arbeit
             type: reference
             options:
-              collection: categories
+              collection: disciplines
               multiple: true
               label: "{title}"
               value: "{title}"
               search: title
-            description: "Wähle eine oder mehrere deiner angelegten Filter-Kategorien aus."
+            description: "z. B. Sound Design, Mixing, Mastering, Music Production, Film Scoring, Audio Post Production"
+          - name: projectType
+            label: Art des Projekts
+            type: reference
+            options:
+              collection: project_types
+              multiple: true
+              label: "{title}"
+              value: "{title}"
+              search: title
+            description: "z. B. Film, Documentary, Commercial / Brand, Theatre / Performance, Podcast"
           - name: year
             label: Jahr
             type: string
