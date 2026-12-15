@@ -85,15 +85,21 @@
     },
     {
       "title": "Jonas Deichmann: Das Limit bin nur ich",
+      "workType": [
+        "Sound Design",
+        "Audio Post Production"
+      ],
+      "projectType": [
+        "Film",
+        "Documentary"
+      ],
       "year": "2023",
       "description": "Documentary",
       "featured": true,
       "mediaType": "image",
       "media": "assets/media/JD_Limit.jpg",
       "thumbnail": "assets/media/JD_Limit.jpg",
-      "link": "https://www.primevideo.com/-/de/detail/0K5NTGDS0B60OO88OXIPRJV25T",
-      "workType": [],
-      "projectType": []
+      "link": "https://www.primevideo.com/-/de/detail/0K5NTGDS0B60OO88OXIPRJV25T"
     },
     {
       "title": "Brueder Selke - Marienborn",
