@@ -132,6 +132,19 @@
       "link": "https://www.primevideo.com/-/de/region/eu/detail/0FGH6KV8RNYBU0MB3C2UV9JZM2?xdsso=1&ref_=atv_auth_red_aft&language=de&_ssoLoop=1"
     },
     {
+      "title": "Globetrotter - EOFT Trailer",
+      "category": [
+        "Sound Design",
+        "Audio Post Production"
+      ],
+      "year": "2022",
+      "featured": false,
+      "mediaType": "image",
+      "media": "assets/media/Bildschirmfoto 2026-12-15 um 10.26.13.png",
+      "thumbnail": "assets/media/Bildschirmfoto 2026-12-15 um 10.26.13.png",
+      "link": "https://www.ravir.de/work/globetrotter"
+    },
+    {
       "title": "The North Drift",
       "category": [
         "Documentary",
@@ -146,31 +159,18 @@
       "link": "https://thenorthdrift.com/de/"
     },
     {
-      "title": "Edward Sikorski - Basic Colors",
+      "title": "SachsenEnergie - Werbespot",
       "category": [
-        "Music Production",
-        "Mixing"
+        "Film Scoring",
+        "Sound Design",
+        "Audio Post Production"
       ],
       "year": "2021",
       "featured": false,
       "mediaType": "image",
-      "media": "assets/media/ES_Basic_Colors.png",
-      "thumbnail": "assets/media/ES_Basic_Colors.png",
-      "link": "https://edwardsikorski.bandcamp.com/album/basic-colours"
-    },
-    {
-      "title": "ARRI - 99 Problems",
-      "category": [
-        "Film",
-        "Film Scoring",
-        "Sound Design"
-      ],
-      "year": "2017",
-      "featured": false,
-      "mediaType": "image",
-      "media": "assets/media/ARRI_99Problems.png",
-      "thumbnail": "assets/media/ARRI_99Problems.png",
-      "link": "https://www.youtube.com/watch?v=R2EWyi4Q0CI"
+      "media": "assets/media/Bildschirmfoto 2026-12-15 um 10.27.31.png",
+      "thumbnail": "assets/media/Bildschirmfoto 2026-12-15 um 10.27.31.png",
+      "link": "https://www.ravir.de/work/sachsen-energie"
     },
     {
       "title": "Die Wand",
@@ -186,6 +186,19 @@
       "link": "https://www.youtube.com/watch?v=XS_lEkAnR9I"
     },
     {
+      "title": "Edward Sikorski - Basic Colors",
+      "category": [
+        "Music Production",
+        "Mixing"
+      ],
+      "year": "2021",
+      "featured": false,
+      "mediaType": "image",
+      "media": "assets/media/ES_Basic_Colors.png",
+      "thumbnail": "assets/media/ES_Basic_Colors.png",
+      "link": "https://edwardsikorski.bandcamp.com/album/basic-colours"
+    },
+    {
       "title": "All das Schöne",
       "category": [
         "Theatre",
@@ -197,6 +210,20 @@
       "media": "assets/media/All_Das_Schöne.png",
       "thumbnail": "assets/media/All_Das_Schöne.png",
       "link": "https://www.youtube.com/watch?v=LeJ_KBDNr-s"
+    },
+    {
+      "title": "ARRI - 99 Problems",
+      "category": [
+        "Film",
+        "Film Scoring",
+        "Sound Design"
+      ],
+      "year": "2017",
+      "featured": false,
+      "mediaType": "image",
+      "media": "assets/media/ARRI_99Problems.png",
+      "thumbnail": "assets/media/ARRI_99Problems.png",
+      "link": "https://www.youtube.com/watch?v=R2EWyi4Q0CI"
     }
   ]
 }
