@@ -142,42 +142,6 @@
       "link": "https://bruederselke.bandcamp.com/album/qp"
     },
     {
-      "title": "Starting with Fragments",
-      "workType": [
-        "Sound Design",
-        "Audio Post Production"
-      ],
-      "projectType": [
-        "Film",
-        "Documentary"
-      ],
-      "year": "2019",
-      "description": "Documentary",
-      "featured": false,
-      "mediaType": "image",
-      "media": "assets/media/Starting_With_Fragments.png",
-      "thumbnail": "assets/media/Starting_With_Fragments.png",
-      "link": "https://sonar.film/films/starting-with-fragments/"
-    },
-    {
-      "title": "Die Mission der Lifeline",
-      "workType": [
-        "Sound Design",
-        "Audio Post Production"
-      ],
-      "projectType": [
-        "Film",
-        "Documentary"
-      ],
-      "year": "2019",
-      "description": "Documentary",
-      "featured": true,
-      "mediaType": "image",
-      "media": "assets/media/Lifeline.jpeg",
-      "thumbnail": "assets/media/Lifeline.jpeg",
-      "link": "https://www.primevideo.com/-/de/region/eu/detail/0FGH6KV8RNYBU0MB3C2UV9JZM2?xdsso=1&ref_=atv_auth_red_aft&language=de&_ssoLoop=1"
-    },
-    {
       "title": "Globetrotter - EOFT Trailer",
       "workType": [
         "Sound Design",
@@ -233,22 +197,6 @@
       "link": "https://www.ravir.de/work/sachsen-energie"
     },
     {
-      "title": "Die Wand",
-      "workType": [
-        "Music Production"
-      ],
-      "projectType": [
-        "Theatre / Performance"
-      ],
-      "year": "2021",
-      "description": "Theatre / Performance",
-      "featured": true,
-      "mediaType": "image",
-      "media": "assets/media/Die_Wand.png",
-      "thumbnail": "assets/media/Die_Wand.png",
-      "link": "https://www.youtube.com/watch?v=XS_lEkAnR9I"
-    },
-    {
       "title": "Edward Sikorski - Basic Colors",
       "workType": [
         "Music Production",
@@ -266,6 +214,22 @@
       "link": "https://edwardsikorski.bandcamp.com/album/basic-colours"
     },
     {
+      "title": "Die Wand",
+      "workType": [
+        "Music Production"
+      ],
+      "projectType": [
+        "Theatre / Performance"
+      ],
+      "year": "2021",
+      "description": "Theatre / Performance",
+      "featured": true,
+      "mediaType": "image",
+      "media": "assets/media/Die_Wand.png",
+      "thumbnail": "assets/media/Die_Wand.png",
+      "link": "https://www.youtube.com/watch?v=XS_lEkAnR9I"
+    },
+    {
       "title": "All das Schöne",
       "workType": [
         "Music Production"
@@ -280,6 +244,42 @@
       "media": "assets/media/All_Das_Schöne.png",
       "thumbnail": "assets/media/All_Das_Schöne.png",
       "link": "https://www.youtube.com/watch?v=LeJ_KBDNr-s"
+    },
+    {
+      "title": "Die Mission der Lifeline",
+      "workType": [
+        "Sound Design",
+        "Audio Post Production"
+      ],
+      "projectType": [
+        "Film",
+        "Documentary"
+      ],
+      "year": "2019",
+      "description": "Documentary",
+      "featured": true,
+      "mediaType": "image",
+      "media": "assets/media/Lifeline.jpeg",
+      "thumbnail": "assets/media/Lifeline.jpeg",
+      "link": "https://www.primevideo.com/-/de/region/eu/detail/0FGH6KV8RNYBU0MB3C2UV9JZM2?xdsso=1&ref_=atv_auth_red_aft&language=de&_ssoLoop=1"
+    },
+    {
+      "title": "Starting with Fragments",
+      "workType": [
+        "Sound Design",
+        "Audio Post Production"
+      ],
+      "projectType": [
+        "Film",
+        "Documentary"
+      ],
+      "year": "2019",
+      "description": "Documentary",
+      "featured": false,
+      "mediaType": "image",
+      "media": "assets/media/Starting_With_Fragments.png",
+      "thumbnail": "assets/media/Starting_With_Fragments.png",
+      "link": "https://sonar.film/films/starting-with-fragments/"
     },
     {
       "title": "Das ist Dresden Elbland - Imagefilm",
