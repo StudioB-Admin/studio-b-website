@@ -47,13 +47,13 @@ content:
 
   - name: categories
     label: Filter-Kategorien
-    path: content/categories.json
-    type: file
+    path: content/categories
+    type: collection
+    filename: "{fields.title}.json"
     fields:
-      - name: items
-        label: Kategorien (Reihenfolge = Anzeige auf Works-Seite)
+      - name: title
+        label: Kategoriename
         type: string
-        list: true
 
   - name: projects
     label: Portfolio-Projekte
@@ -73,13 +73,12 @@ content:
             type: string
           - name: category
             label: Kategorien
-            type: select
+            type: reference
             options:
-              multiple: true
-              creatable: true
               collection: categories
-              value: "{items}"
-              label: "{items}"
+              multiple: true
+              value: "{fields.title}"
+              label: "{fields.title}"
             description: "Wähle eine oder mehrere deiner angelegten Filter-Kategorien aus."
           - name: year
             label: Jahr

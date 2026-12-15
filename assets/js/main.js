@@ -68,20 +68,14 @@
     target.innerHTML = projects.filter(project => project.featured).slice(0, 3).map(projectCard).join("");
   }
 
-  function renderWorks(projects, siteCategories = []) {
+  function renderWorks(projects) {
     const grid = $("#projects-grid");
     const filters = $("#project-filters");
     const empty = $("#no-projects");
     if (!grid || !filters) return;
 
-    const cleanSaved = Array.isArray(siteCategories)
-      ? siteCategories.map(c => String(c || "").trim()).filter(Boolean)
-      : [];
-
-    const sourceList = cleanSaved.length > 0 ? cleanSaved : projects.flatMap(getProjectCategories);
-
     const uniqueMap = new Map();
-    sourceList.forEach(cat => {
+    projects.flatMap(getProjectCategories).forEach(cat => {
       const clean = String(cat || "").trim();
       if (!clean) return;
       const key = clean.toLowerCase();
@@ -112,16 +106,12 @@
 
   Promise.all([
     fetch("content/site.json").then(response => response.ok ? response.json() : Promise.reject(response)),
-    fetch("content/projects.json").then(response => response.ok ? response.json() : Promise.reject(response)),
-    fetch("content/categories.json").then(response => response.ok ? response.json() : { items: [] }).catch(() => ({ items: [] }))
-  ]).then(([site, projectData, categoryData]) => {
+    fetch("content/projects.json").then(response => response.ok ? response.json() : Promise.reject(response))
+  ]).then(([site, projectData]) => {
     applySiteContent(site);
     const projects = Array.isArray(projectData.projects) ? projectData.projects : [];
-    const savedCategories = (Array.isArray(categoryData.items) && categoryData.items.length > 0)
-      ? categoryData.items
-      : (site.categories || []);
     renderFeatured(projects);
-    renderWorks(projects, savedCategories);
+    renderWorks(projects);
   }).catch(() => {
     const grid = $("#projects-grid");
     if (grid) grid.innerHTML = '<p class="no-projects">Projects could not be loaded. Please open the site via a local web server or live deployment.</p>';
