@@ -132,6 +132,19 @@
       "link": "https://www.primevideo.com/-/de/region/eu/detail/0FGH6KV8RNYBU0MB3C2UV9JZM2?xdsso=1&ref_=atv_auth_red_aft&language=de&_ssoLoop=1"
     },
     {
+      "title": "Globetrotter - EOFT Trailer",
+      "category": [
+        "Sound Design",
+        "Audio Post Production"
+      ],
+      "year": "2022",
+      "featured": false,
+      "mediaType": "image",
+      "media": "assets/media/Bildschirmfoto 2026-12-15 um 10.26.13.png",
+      "thumbnail": "assets/media/Bildschirmfoto 2026-12-15 um 10.26.13.png",
+      "link": "https://www.ravir.de/work/globetrotter"
+    },
+    {
       "title": "The North Drift",
       "category": [
         "Documentary",
@@ -211,19 +224,6 @@
       "media": "assets/media/ARRI_99Problems.png",
       "thumbnail": "assets/media/ARRI_99Problems.png",
       "link": "https://www.youtube.com/watch?v=R2EWyi4Q0CI"
-    },
-    {
-      "title": "Globetrotter - EOFT Trailer",
-      "category": [
-        "Sound Design",
-        "Audio Post Production"
-      ],
-      "year": "2022",
-      "featured": false,
-      "mediaType": "image",
-      "media": "assets/media/Bildschirmfoto 2026-12-15 um 10.26.13.png",
-      "thumbnail": "assets/media/Bildschirmfoto 2026-12-15 um 10.26.13.png",
-      "link": "https://www.ravir.de/work/globetrotter"
     }
   ]
 }
