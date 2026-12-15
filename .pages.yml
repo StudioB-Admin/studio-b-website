@@ -49,7 +49,7 @@ content:
     label: Filter-Kategorien
     path: content/categories
     type: collection
-    primary: title
+    format: json
     fields:
       - name: title
         label: Kategoriename
@@ -78,8 +78,8 @@ content:
             options:
               collection: categories
               multiple: true
-              value: "{fields.title}"
-              label: "{fields.title}"
+              label: "{title}"
+              value: "{title}"
               search: title
             description: "Wähle eine oder mehrere deiner angelegten Filter-Kategorien aus."
           - name: year
