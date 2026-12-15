@@ -184,6 +184,19 @@
       "media": "assets/media/Die_Wand.png",
       "thumbnail": "assets/media/Die_Wand.png",
       "link": "https://www.youtube.com/watch?v=XS_lEkAnR9I"
+    },
+    {
+      "title": "All das Schöne",
+      "category": [
+        "Theatre",
+        "Music Production"
+      ],
+      "year": "2020",
+      "featured": false,
+      "mediaType": "image",
+      "media": "assets/media/All_Das_Schöne.png",
+      "thumbnail": "assets/media/All_Das_Schöne.png",
+      "link": "https://www.youtube.com/watch?v=LeJ_KBDNr-s"
     }
   ]
 }
