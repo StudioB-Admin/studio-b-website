@@ -53,6 +53,20 @@
       "media": "assets/media/BS_QP.avif",
       "thumbnail": "assets/media/BS_QP.avif",
       "link": "https://bruederselke.bandcamp.com/album/qp"
+    },
+    {
+      "title": "Der Schacht - Fussball. Kultur. Erzgebirge. ",
+      "category": [
+        "Podcast",
+        "Music Production",
+        "Audio Post Production"
+      ],
+      "year": "2025",
+      "featured": true,
+      "mediaType": "image",
+      "media": "assets/media/ZZ_Schacht.jpeg",
+      "thumbnail": "assets/media/ZZ_Schacht.jpeg",
+      "link": "https://www.ardsounds.de/sendung/der-schacht-fussball-kultur-erzgebirge/urn:ard:show:7f1ec8082d5e9263/"
     }
   ]
 }
