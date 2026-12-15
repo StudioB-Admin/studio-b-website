@@ -49,7 +49,6 @@ content:
     label: Filter-Kategorien
     path: content/categories
     type: collection
-    filename: "{fields.title}.json"
     fields:
       - name: title
         label: Kategoriename
