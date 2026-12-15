@@ -157,6 +157,19 @@
       "media": "assets/media/ES_Basic_Colors.png",
       "thumbnail": "assets/media/ES_Basic_Colors.png",
       "link": "https://edwardsikorski.bandcamp.com/album/basic-colours"
+    },
+    {
+      "title": "ARRI - 99 Problems",
+      "category": [
+        "Film",
+        "Film Scoring",
+        "Sound Design"
+      ],
+      "year": "2017",
+      "featured": false,
+      "mediaType": "image",
+      "thumbnail": "assets/media/ARRI_99Problems.png",
+      "link": "https://www.youtube.com/watch?v=R2EWyi4Q0CI"
     }
   ]
 }
