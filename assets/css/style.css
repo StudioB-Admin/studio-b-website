@@ -63,16 +63,16 @@ h1 em, h2 em, .display-copy em { font-family: Georgia, serif; font-weight: 400; 
 .section-heading .text-link { margin: 0; }
 .selected-work { padding-top: 23px; padding-bottom: clamp(64px, 9vw, 130px); }
 
-.featured-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.5vw, 32px); margin-top: clamp(36px, 5vw, 72px); }
+.featured-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 26px); margin-top: clamp(36px, 5vw, 72px); }
 .work-card { display: flex; flex-direction: column; min-width: 0; }
-.work-card-visual { position: relative; display: flex; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; align-items: end; justify-content: space-between; padding: 14px; background: #222; color: white; isolation: isolate; }
+.work-card-visual { position: relative; display: flex; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; align-items: end; justify-content: space-between; padding: 12px; background: #222; color: white; isolation: isolate; }
 .work-card-visual::after { position: absolute; z-index: -1; inset: 0; background: rgba(0,0,0,.08); content: ""; transition: background .35s ease; }
 .work-card:hover .work-card-visual::after { background: rgba(0,0,0,.26); }
 .work-card-image { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .55s cubic-bezier(.2,.75,.3,1); }
 .work-card:hover .work-card-image { transform: scale(1.035); }
 .work-card-type, .project-year { color: inherit; }
-.work-card-info { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 0 0; }
-.work-card h3 { margin: 0; font-size: clamp(16px, 1.3vw, 20px); font-weight: 600; letter-spacing: -.04em; line-height: 1.25; }
+.work-card-info { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 0 0; }
+.work-card h3 { margin: 0; font-size: clamp(15px, 1.15vw, 18px); font-weight: 600; letter-spacing: -.03em; line-height: 1.25; }
 .work-card-info p { margin: 0; color: var(--muted); font-family: var(--mono); font-size: 11px; line-height: 1.4; text-transform: uppercase; text-align: left; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .contact-cta { display: grid; grid-template-columns: minmax(140px, .3fr) 1fr; gap: 40px; padding-top: clamp(64px, 10vw, 144px); padding-bottom: clamp(64px, 10vw, 144px); }
 .contact-cta h2 { font-size: clamp(36px, 5.8vw, 84px); }
@@ -106,7 +106,7 @@ h1 em, h2 em, .display-copy em { font-family: Georgia, serif; font-weight: 400; 
 .filter-button { padding: 7px 12px; border: 1px solid var(--line); border-radius: 100px; background: transparent; font-family: var(--mono); font-size: 11px; text-transform: uppercase; transition: .2s ease; }
 .filter-button:hover, .filter-button.is-active { border-color: var(--ink); background: var(--ink); color: var(--paper); }
 .work-grid-wrap { padding-top: clamp(38px, 6vw, 88px); padding-bottom: clamp(60px, 9vw, 140px); }
-.work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3.5vw, 48px) clamp(20px, 2.5vw, 32px); }
+.work-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px) clamp(16px, 2vw, 26px); }
 .no-projects { margin: 0; color: var(--muted); font-family: var(--mono); font-size: 13px; }
 .project-note { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 22px; padding-bottom: 22px; }
 .project-note p { margin: 0; font-family: var(--mono); font-size: 12px; text-transform: uppercase; }
@@ -143,7 +143,11 @@ h1 em, h2 em, .display-copy em { font-family: Georgia, serif; font-weight: 400; 
 .legal-body a { border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
 .legal-body a:hover { background: var(--acid); }
 
-@media (max-width: 980px) {
+@media (max-width: 1180px) {
+  .featured-grid, .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
   .featured-grid, .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
