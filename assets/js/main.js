@@ -41,7 +41,7 @@
   }
 
   function getProjectCategories(project) {
-    if (Array.isArray(project.category)) return project.category.filter(Boolean);
+    if (Array.isArray(project.category)) return project.category.map(c => String(c || "").trim()).filter(Boolean);
     if (typeof project.category === "string" && project.category.trim()) return [project.category.trim()];
     return [];
   }
@@ -73,21 +73,40 @@
     const filters = $("#project-filters");
     const empty = $("#no-projects");
     if (!grid || !filters) return;
-    const projectCategories = projects.flatMap(getProjectCategories);
-    const categories = [...new Set([...(Array.isArray(siteCategories) ? siteCategories : []), ...projectCategories])];
-    filters.insertAdjacentHTML("beforeend", categories.map(category => `<button class="filter-button" data-filter="${escapeHtml(category)}">${escapeHtml(category)}</button>`).join(""));
+
+    const rawCategories = [
+      ...(Array.isArray(siteCategories) ? siteCategories : []),
+      ...projects.flatMap(getProjectCategories)
+    ];
+
+    const uniqueMap = new Map();
+    rawCategories.forEach(cat => {
+      const clean = String(cat || "").trim();
+      if (!clean) return;
+      const key = clean.toLowerCase();
+      if (!uniqueMap.has(key)) uniqueMap.set(key, clean);
+    });
+    const categories = [...uniqueMap.values()];
+
+    filters.innerHTML = `<button class="filter-button is-active" data-filter="all">All</button>` +
+      categories.map(category => `<button class="filter-button" data-filter="${escapeHtml(category)}">${escapeHtml(category)}</button>`).join("");
+
     const draw = category => {
-      const showing = category === "all" ? projects : projects.filter(project => getProjectCategories(project).includes(category));
+      const targetKey = category.toLowerCase();
+      const showing = category === "all"
+        ? projects
+        : projects.filter(project => getProjectCategories(project).some(c => c.toLowerCase() === targetKey));
       grid.innerHTML = showing.map(projectCard).join("");
       empty.hidden = showing.length > 0;
     };
     draw("all");
-    filters.addEventListener("click", event => {
+
+    filters.onclick = event => {
       const button = event.target.closest("[data-filter]");
       if (!button) return;
       filters.querySelectorAll(".filter-button").forEach(item => item.classList.toggle("is-active", item === button));
       draw(button.dataset.filter);
-    });
+    };
   }
 
   Promise.all([
