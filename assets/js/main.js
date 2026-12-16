@@ -13,9 +13,9 @@ function hasContent(value) {
   return Boolean(value && String(value).trim());
 }
 
-function formatWorkType(workType) {
-  if (Array.isArray(workType)) return workType.filter(hasContent).join(" · ");
-  return hasContent(workType) ? String(workType).trim() : "";
+function formatList(value) {
+  if (Array.isArray(value)) return value.filter(hasContent).join(" · ");
+  return hasContent(value) ? String(value).trim() : "";
 }
 
 function getWorkTypes(project) {
@@ -38,13 +38,18 @@ function getProjectCategories(project) {
 }
 
 function createProjectCard(project) {
-  const workTypeLabel = formatWorkType(project.workType);
-  const sublineParts = [project.client, project.projectType].filter(hasContent);
+  const workTypeLabel = formatList(project.workType);
+  const sublineText = hasContent(project.description)
+    ? String(project.description).trim()
+    : formatList(project.projectType);
+
   const meta = [
     hasContent(workTypeLabel) ? `<p class="work-card-type">${escapeHtml(workTypeLabel)}</p>` : "",
     hasContent(project.year) ? `<span class="project-year">${escapeHtml(project.year)}</span>` : "",
   ].filter(Boolean).join("");
-  const subline = sublineParts.length ? `<p>${escapeHtml(sublineParts.join(" — "))}</p>` : "";
+
+  const subline = hasContent(sublineText) ? `<p>${escapeHtml(sublineText)}</p>` : "";
+  const imgSrc = project.thumbnail || project.media || project.image || "";
   const href = hasContent(project.link) ? project.link : "contact.html";
   const isExternal = /^https?:\/\//i.test(href);
   const linkAttrs = isExternal ? `href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer"` : `href="${escapeHtml(href)}"`;
@@ -52,7 +57,7 @@ function createProjectCard(project) {
   return `
     <a class="work-card" ${linkAttrs}>
       <div class="work-card-visual">
-        <img class="work-card-image" src="${escapeHtml(project.image)}" alt="${escapeHtml(project.alt || project.title)}" />
+        <img class="work-card-image" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(project.alt || project.title)}" />
         ${meta}
         <div class="work-card-info">
           <h3>${escapeHtml(project.title)}</h3>
@@ -80,11 +85,10 @@ function layoutMasonryGrid(grid) {
     if (contentHeight > 20) {
       const rowSpan = Math.ceil((contentHeight + rowGap) / (rowHeight + rowGap));
       card.style.gridRowEnd = `span ${rowSpan}`;
-    } else {
-      card.style.gridRowEnd = "span 22";
     }
   });
 }
+
 function initMasonryObserver(grid) {
   if (!grid) return;
   const update = () => layoutMasonryGrid(grid);
@@ -224,3 +228,4 @@ async function init() {
 }
 
 init();
+
