@@ -84,8 +84,8 @@
       "description": "LP",
       "featured": false,
       "mediaType": "audio",
-      "media": "assets/media/BS_BelkaStrelka.jpg",
-      "thumbnail": "assets/media/BS_BelkaStrelka.jpg",
+      "media": "assets/media/BS_Belka.avif",
+      "thumbnail": "assets/media/BS_Belka.avif",
       "link": "https://bruederselke.bandcamp.com/album/belka-strelka"
     },
     {
@@ -156,8 +156,8 @@
       "description": "Commercial / Brand",
       "featured": false,
       "mediaType": "image",
-      "media": "assets/media/Bildschirmfoto 2026-12-15 um 10.26.13.png",
-      "thumbnail": "assets/media/Bildschirmfoto 2026-12-15 um 10.26.13.png",
+      "media": "assets/media/Globetrotter.jpg",
+      "thumbnail": "assets/media/Globetrotter.jpg",
       "link": "https://www.ravir.de/work/globetrotter"
     },
     {
@@ -175,7 +175,6 @@
       "featured": true,
       "mediaType": "image",
       "media": "assets/media/The_North_Drift.png",
-      "thumbnail": "assets/media/The_North_Drift.png",
       "link": "https://thenorthdrift.com/de/"
     },
     {
@@ -193,8 +192,7 @@
       "description": "Commercial / Brand",
       "featured": false,
       "mediaType": "image",
-      "media": "assets/media/Bildschirmfoto 2026-12-15 um 10.27.31.png",
-      "thumbnail": "assets/media/Bildschirmfoto 2026-12-15 um 10.27.31.png",
+      "media": "assets/media/Sachsen_Energie.png",
       "link": "https://www.ravir.de/work/sachsen-energie"
     },
     {
@@ -210,8 +208,7 @@
       "year": "2021",
       "featured": false,
       "mediaType": "image",
-      "media": "assets/media/Bildschirmfoto 2026-12-15 um 13.59.47.png",
-      "thumbnail": "assets/media/Bildschirmfoto 2026-12-15 um 13.59.47.png",
+      "media": "assets/media/HTWDD.png",
       "link": "https://vimeo.com/521789567?fl=pl&fe=vl"
     },
     {
@@ -227,8 +224,7 @@
       "year": "2021",
       "featured": false,
       "mediaType": "image",
-      "media": "assets/media/ES_Basic_Colors.png",
-      "thumbnail": "assets/media/ES_Basic_Colors.png",
+      "media": "assets/media/ES_Basic_Colors.avif",
       "link": "https://edwardsikorski.bandcamp.com/album/basic-colours"
     },
     {
@@ -243,8 +239,7 @@
       "description": "Theatre / Performance",
       "featured": true,
       "mediaType": "image",
-      "media": "assets/media/Die_Wand.png",
-      "thumbnail": "assets/media/Die_Wand.png",
+      "media": "assets/media/Wand.jpg",
       "link": "https://www.youtube.com/watch?v=XS_lEkAnR9I"
     },
     {
@@ -259,8 +254,7 @@
       "description": "Theatre / Performance",
       "featured": false,
       "mediaType": "image",
-      "media": "assets/media/All_Das_Schöne.png",
-      "thumbnail": "assets/media/All_Das_Schöne.png",
+      "media": "assets/media/Alldasschoene.jpg",
       "link": "https://www.youtube.com/watch?v=LeJ_KBDNr-s"
     },
     {
@@ -278,7 +272,6 @@
       "featured": true,
       "mediaType": "image",
       "media": "assets/media/Lifeline.jpeg",
-      "thumbnail": "assets/media/Lifeline.jpeg",
       "link": "https://www.primevideo.com/-/de/region/eu/detail/0FGH6KV8RNYBU0MB3C2UV9JZM2?xdsso=1&ref_=atv_auth_red_aft&language=de&_ssoLoop=1"
     },
     {
@@ -295,8 +288,7 @@
       "description": "Documentary",
       "featured": false,
       "mediaType": "image",
-      "media": "assets/media/Starting_With_Fragments.png",
-      "thumbnail": "assets/media/Starting_With_Fragments.png",
+      "media": "assets/media/Starting-with-Fragments.jpg",
       "link": "https://sonar.film/films/starting-with-fragments/"
     },
     {
@@ -312,8 +304,7 @@
       "year": "2018",
       "featured": false,
       "mediaType": "image",
-      "media": "assets/media/Bildschirmfoto 2026-12-15 um 14.06.45.png",
-      "thumbnail": "assets/media/Bildschirmfoto 2026-12-15 um 14.06.45.png",
+      "media": "assets/media/enviaM.png",
       "link": "https://vimeo.com/344797091?fl=pl&fe=vl"
     },
     {
@@ -329,8 +320,7 @@
       "year": "2018",
       "featured": false,
       "mediaType": "image",
-      "media": "assets/media/Bildschirmfoto 2026-12-15 um 13.41.27.png",
-      "thumbnail": "assets/media/Bildschirmfoto 2026-12-15 um 13.41.27.png",
+      "media": "assets/media/Dresden_Elbland.jpg",
       "link": "https://vimeo.com/257789062?fl=pl&fe=vl"
     },
     {
@@ -347,8 +337,7 @@
       "year": "2017",
       "featured": false,
       "mediaType": "image",
-      "media": "assets/media/Bildschirmfoto 2026-12-15 um 14.11.09.png",
-      "thumbnail": "assets/media/Bildschirmfoto 2026-12-15 um 14.11.09.png",
+      "media": "assets/media/DDV.png",
       "link": "https://vimeo.com/344797091?fl=pl&fe=vl"
     },
     {
@@ -365,8 +354,7 @@
       "description": "Commercial / Brand",
       "featured": false,
       "mediaType": "image",
-      "media": "assets/media/ARRI_99Problems.png",
-      "thumbnail": "assets/media/ARRI_99Problems.png",
+      "media": "assets/media/99_Problems.png",
       "link": "https://www.youtube.com/watch?v=R2EWyi4Q0CI"
     }
   ]
