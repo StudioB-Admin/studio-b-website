@@ -213,6 +213,24 @@
       "link": "https://vimeo.com/521789567?fl=pl&fe=vl"
     },
     {
+      "title": "Starting with Fragments",
+      "workType": [
+        "Sound Design",
+        "Audio Post Production"
+      ],
+      "projectType": [
+        "Film",
+        "Documentary"
+      ],
+      "year": "2019",
+      "description": "Documentary",
+      "featured": false,
+      "mediaType": "image",
+      "media": "assets/media/Starting-with-Fragments.jpg",
+      "thumbnail": "assets/media/Starting-with-Fragments.jpg",
+      "link": "https://sonar.film/films/starting-with-fragments/"
+    },
+    {
       "title": "Edward Sikorski - Basic Colors",
       "workType": [
         "Music Production",
@@ -278,24 +296,6 @@
       "media": "assets/media/Alldasschoene.jpg",
       "thumbnail": "assets/media/Alldasschoene.jpg",
       "link": "https://www.youtube.com/watch?v=LeJ_KBDNr-s"
-    },
-    {
-      "title": "Starting with Fragments",
-      "workType": [
-        "Sound Design",
-        "Audio Post Production"
-      ],
-      "projectType": [
-        "Film",
-        "Documentary"
-      ],
-      "year": "2019",
-      "description": "Documentary",
-      "featured": false,
-      "mediaType": "image",
-      "media": "assets/media/Starting-with-Fragments.jpg",
-      "thumbnail": "assets/media/Starting-with-Fragments.jpg",
-      "link": "https://sonar.film/films/starting-with-fragments/"
     },
     {
       "title": "enviaM ",
