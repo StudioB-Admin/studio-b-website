@@ -52,7 +52,7 @@ function createProjectCard(project) {
   return `
     <a class="work-card" ${linkAttrs}>
       <div class="work-card-visual">
-        <img class="work-card-image" src="${escapeHtml(project.image)}" alt="${escapeHtml(project.alt || project.title)}" loading="lazy" />
+        <img class="work-card-image" src="${escapeHtml(project.image)}" alt="${escapeHtml(project.alt || project.title)}" />
         ${meta}
         <div class="work-card-info">
           <h3>${escapeHtml(project.title)}</h3>
@@ -81,6 +81,8 @@ function layoutMasonryGrid(grid) {
     if (contentHeight > 0) {
       const rowSpan = Math.ceil((contentHeight + rowGap) / (rowHeight + rowGap));
       card.style.gridRowEnd = `span ${rowSpan}`;
+    } else {
+      card.style.gridRowEnd = "span 18";
     }
   });
 }
@@ -88,15 +90,23 @@ function layoutMasonryGrid(grid) {
 function initMasonryObserver(grid) {
   if (!grid) return;
   const update = () => layoutMasonryGrid(grid);
+
+  if (typeof ResizeObserver !== "undefined") {
+    if (grid._ro) grid._ro.disconnect();
+    grid._ro = new ResizeObserver(update);
+    grid.querySelectorAll(".work-card-visual").forEach((el) => grid._ro.observe(el));
+  }
+
   grid.querySelectorAll(".work-card-image").forEach((img) => {
     if (img.complete) update();
     else img.addEventListener("load", update, { once: true });
   });
+
   if (!grid.dataset.masonryBound) {
     grid.dataset.masonryBound = "true";
     window.addEventListener("resize", update);
   }
-  requestAnimationFrame(update);
+  update();
 }
 
 function setupNavigation() {
@@ -211,3 +221,4 @@ async function init() {
 }
 
 init();
+
