@@ -1,4 +1,4 @@
-const PROJECTS_URL = "/data/projects.json";
+const PROJECTS_URL = "data/projects.json";
 const INITIAL_LIMIT = 10;
 
 const escapeHtml = (value) =>
@@ -110,6 +110,10 @@ function initMasonryObserver(grid) {
 }
 
 function setupNavigation() {
+  document.querySelectorAll("[data-year]").forEach((el) => {
+    el.textContent = String(new Date().getFullYear());
+  });
+
   const toggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".site-nav");
   if (!toggle || !nav) return;
@@ -139,11 +143,11 @@ function renderFeaturedProjects(projects) {
 }
 
 function setupWorksPage(projects) {
-  const grid = document.getElementById("work-grid");
-  const filterBar = document.getElementById("work-filters");
+  const grid = document.getElementById("projects-grid") || document.getElementById("work-grid");
+  const filterBar = document.getElementById("project-filters") || document.getElementById("work-filters");
   const emptyState = document.getElementById("no-projects");
   const showMoreWrap = document.getElementById("show-more-wrap");
-  const showMoreBtn = document.getElementById("show-more-btn");
+  const showMoreBtn = document.getElementById("show-more-button") || document.getElementById("show-more-btn");
   if (!grid || !filterBar) return;
 
   const categories = ["All"];
@@ -158,8 +162,8 @@ function setupWorksPage(projects) {
 
   const updateFilterButtons = () => {
     filterBar.querySelectorAll(".filter-button").forEach((btn) => {
-      const cat = btn.dataset.category;
-      const active = cat === "All" ? activeFilters.size === 0 : activeFilters.has(cat);
+      const cat = btn.dataset.category || btn.dataset.filter;
+      const active = (cat === "All" || cat === "all") ? activeFilters.size === 0 : activeFilters.has(cat);
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-pressed", String(active));
     });
@@ -196,9 +200,9 @@ function setupWorksPage(projects) {
   filterBar.addEventListener("click", (event) => {
     const button = event.target.closest(".filter-button");
     if (!button) return;
-    const category = button.dataset.category;
+    const category = button.dataset.category || button.dataset.filter;
     isExpanded = false;
-    if (category === "All") activeFilters.clear();
+    if (category === "All" || category === "all") activeFilters.clear();
     else if (activeFilters.has(category)) activeFilters.delete(category);
     else activeFilters.add(category);
     updateFilterButtons();
@@ -210,7 +214,7 @@ function setupWorksPage(projects) {
 
 async function init() {
   setupNavigation();
-  if (!document.getElementById("featured-projects") && !document.getElementById("work-grid")) return;
+  if (!document.getElementById("featured-projects") && !document.getElementById("projects-grid") && !document.getElementById("work-grid")) return;
   try {
     const projects = await loadProjects();
     renderFeaturedProjects(projects);
