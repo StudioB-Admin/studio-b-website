@@ -209,6 +209,7 @@
       "featured": false,
       "mediaType": "image",
       "media": "assets/media/HTWDD.png",
+      "thumbnail": "assets/media/HTWDD.png",
       "link": "https://vimeo.com/521789567?fl=pl&fe=vl"
     },
     {
@@ -225,6 +226,7 @@
       "featured": false,
       "mediaType": "image",
       "media": "assets/media/ES_Basic_Colors.avif",
+      "thumbnail": "assets/media/ES_Basic_Colors.avif",
       "link": "https://edwardsikorski.bandcamp.com/album/basic-colours"
     },
     {
@@ -240,6 +242,7 @@
       "featured": true,
       "mediaType": "image",
       "media": "assets/media/Wand.jpg",
+      "thumbnail": "assets/media/Wand.jpg",
       "link": "https://www.youtube.com/watch?v=XS_lEkAnR9I"
     },
     {
@@ -255,6 +258,7 @@
       "featured": false,
       "mediaType": "image",
       "media": "assets/media/Alldasschoene.jpg",
+      "thumbnail": "assets/media/Alldasschoene.jpg",
       "link": "https://www.youtube.com/watch?v=LeJ_KBDNr-s"
     },
     {
@@ -272,6 +276,7 @@
       "featured": true,
       "mediaType": "image",
       "media": "assets/media/Lifeline.jpeg",
+      "thumbnail": "assets/media/Lifeline.jpeg",
       "link": "https://www.primevideo.com/-/de/region/eu/detail/0FGH6KV8RNYBU0MB3C2UV9JZM2?xdsso=1&ref_=atv_auth_red_aft&language=de&_ssoLoop=1"
     },
     {
@@ -289,6 +294,7 @@
       "featured": false,
       "mediaType": "image",
       "media": "assets/media/Starting-with-Fragments.jpg",
+      "thumbnail": "assets/media/Starting-with-Fragments.jpg",
       "link": "https://sonar.film/films/starting-with-fragments/"
     },
     {
@@ -305,6 +311,7 @@
       "featured": false,
       "mediaType": "image",
       "media": "assets/media/enviaM.png",
+      "thumbnail": "assets/media/enviaM.png",
       "link": "https://vimeo.com/344797091?fl=pl&fe=vl"
     },
     {
@@ -321,6 +328,7 @@
       "featured": false,
       "mediaType": "image",
       "media": "assets/media/Dresden_Elbland.jpg",
+      "thumbnail": "assets/media/Dresden_Elbland.jpg",
       "link": "https://vimeo.com/257789062?fl=pl&fe=vl"
     },
     {
@@ -338,6 +346,7 @@
       "featured": false,
       "mediaType": "image",
       "media": "assets/media/DDV.png",
+      "thumbnail": "assets/media/DDV.png",
       "link": "https://vimeo.com/344797091?fl=pl&fe=vl"
     },
     {
@@ -355,6 +364,7 @@
       "featured": false,
       "mediaType": "image",
       "media": "assets/media/99_Problems.png",
+      "thumbnail": "assets/media/99_Problems.png",
       "link": "https://www.youtube.com/watch?v=R2EWyi4Q0CI"
     }
   ]
