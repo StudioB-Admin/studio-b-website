@@ -113,9 +113,19 @@ h1 em, h2 em, .display-copy em { font-family: Georgia, serif; font-weight: 400; 
 .filter-button { padding: 7px 12px; border: 1px solid var(--line); border-radius: 100px; background: transparent; font-family: var(--mono); font-size: 11px; text-transform: uppercase; transition: .2s ease; }
 .filter-button:hover, .filter-button.is-active { border-color: var(--ink); background: var(--ink); color: var(--paper); }
 
+/* Works-Seite: 5-Spalten Grid-Masonry (Querformate = 2 Spalten breit) */
 .work-grid-wrap { padding-top: clamp(38px, 6vw, 88px); padding-bottom: clamp(60px, 9vw, 140px); }
-.work-grid { columns: 3; column-gap: clamp(12px, 1.4vw, 20px); }
-.work-grid .work-card { display: inline-block; width: 100%; vertical-align: top; break-inside: avoid; margin-bottom: clamp(12px, 1.4vw, 20px); }
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: 10px;
+  grid-auto-flow: dense;
+  column-gap: clamp(10px, 1.1vw, 16px);
+  row-gap: clamp(10px, 1.1vw, 16px);
+  align-items: start;
+}
+.work-grid .work-card { width: 100%; }
+.work-grid .work-card.is-landscape { grid-column: span 2; }
 
 .show-more-wrap { display: flex; justify-content: center; margin-top: clamp(32px, 4.5vw, 56px); }
 .show-more-wrap[hidden] { display: none; }
@@ -158,10 +168,13 @@ h1 em, h2 em, .display-copy em { font-family: Georgia, serif; font-weight: 400; 
 .legal-body a { border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
 .legal-body a:hover { background: var(--acid); }
 
+@media (max-width: 1280px) {
+  .work-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
 @media (max-width: 980px) {
   .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .work-grid { columns: 2; column-gap: 12px; }
-  .work-grid .work-card { margin-bottom: 12px; }
+  .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 10px; row-gap: 10px; }
 }
 
 @media (hover: none) {
@@ -193,8 +206,7 @@ h1 em, h2 em, .display-copy em { font-family: Georgia, serif; font-weight: 400; 
   .works-intro { display: block; }
   .works-intro h1 { margin-bottom: 35px; }
   .work-filter { align-items: flex-start; flex-direction: column; gap: 17px; }
-  .work-grid { columns: 1; }
-  .work-grid .work-card { margin-bottom: 12px; }
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; row-gap: 10px; }
   .form-row { grid-template-columns: 1fr; gap: 9px; }
   .submit-button { align-self: flex-start; }
   .project-note { align-items: flex-start; flex-direction: column; }

@@ -1,192 +1,293 @@
-(() => {
-  const $ = (selector, scope = document) => scope.querySelector(selector);
-  const escapeHtml = (value = "") => String(value).replace(/[&<>'"]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[char]);
+const PROJECTS_URL = "/data/projects.json";
+const INITIAL_LIMIT = 10;
 
-  document.querySelectorAll("[data-year]").forEach(el => { el.textContent = new Date().getFullYear(); });
+const escapeHtml = (value) =>
+  String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
 
-  const menu = $(".menu-toggle");
-  const nav = $(".site-nav");
-  if (menu && nav) {
-    menu.addEventListener("click", () => {
-      const isOpen = menu.getAttribute("aria-expanded") === "true";
-      menu.setAttribute("aria-expanded", String(!isOpen));
-      nav.classList.toggle("is-open", !isOpen);
-      document.body.classList.toggle("menu-open", !isOpen);
-    });
-    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-      menu.setAttribute("aria-expanded", "false"); nav.classList.remove("is-open"); document.body.classList.remove("menu-open");
-    }));
+function hasContent(value) {
+  if (Array.isArray(value)) return value.length > 0;
+  return Boolean(value && String(value).trim());
+}
+
+function formatWorkType(workType) {
+  if (Array.isArray(workType)) {
+    return workType.filter(hasContent).join(" · ");
   }
+  return hasContent(workType) ? String(workType).trim() : "";
+}
 
-  function applySiteContent(site) {
-    const homeTitle = $("#home-title");
-    const homeIntro = $("#home-intro");
-    const aboutText = $("#about-text");
-    const services = $("#about-services");
-    const approach = $("#about-approach");
-    const email = $("#contact-email");
-    const location = $("#contact-location");
-    if (homeTitle && site.homeTitle) homeTitle.innerHTML = site.homeTitle;
-    if (homeIntro && site.homeIntro) homeIntro.textContent = site.homeIntro;
-    if (aboutText && Array.isArray(site.aboutText)) aboutText.innerHTML = site.aboutText.map(text => `<p>${escapeHtml(text)}</p>`).join("");
-    if (services && Array.isArray(site.services)) services.innerHTML = site.services.map(service => `<li>${escapeHtml(service)}</li>`).join("");
-    if (approach && site.approach) approach.textContent = site.approach;
-    if (email && site.email) { email.textContent = site.email; email.href = `mailto:${site.email}`; }
-    if (location && site.location) location.innerHTML = escapeHtml(site.location).replace(/\n/g, "<br />");
-    document.querySelectorAll('.site-footer a[href^="mailto:"]').forEach(link => { if (site.email) { link.href = `mailto:${site.email}`; link.textContent = site.email; } });
-    const imprint = $("#legal-imprint");
-    const privacy = $("#legal-privacy");
-    if (imprint && site.imprint) imprint.innerHTML = site.imprint;
-    if (privacy && site.privacy) privacy.innerHTML = site.privacy;
+function getWorkTypes(project) {
+  if (Array.isArray(project.workType)) {
+    return project.workType.filter(hasContent).map((t) => String(t).trim());
   }
+  return hasContent(project.workType) ? [String(project.workType).trim()] : [];
+}
 
-  function toCategoryArray(field) {
-    if (Array.isArray(field)) return field.map(c => String(c || "").trim()).filter(Boolean);
-    if (typeof field === "string" && field.trim()) return [field.trim()];
-    return [];
+function getProjectTypes(project) {
+  if (Array.isArray(project.projectType)) {
+    return project.projectType.filter(hasContent).map((t) => String(t).trim());
   }
+  return hasContent(project.projectType) ? [String(project.projectType).trim()] : [];
+}
 
-  function getWorkTypes(project) {
-    const list = toCategoryArray(project.workType);
-    return list.length > 0 ? list : toCategoryArray(project.category);
+function getProjectCategories(project) {
+  const seen = new Set();
+  const list = [];
+  for (const cat of [...getWorkTypes(project), ...getProjectTypes(project)]) {
+    if (!seen.has(cat)) {
+      seen.add(cat);
+      list.push(cat);
+    }
   }
+  return list;
+}
 
-  function getProjectTypes(project) {
-    return toCategoryArray(project.projectType);
-  }
+function createProjectCard(project) {
+  const workTypeLabel = formatWorkType(project.workType);
+  const sublineParts = [project.client, project.projectType].filter(hasContent);
 
-  function getAllProjectCategories(project) {
-    const combined = [
-      ...getWorkTypes(project),
-      ...getProjectTypes(project)
-    ];
-    const uniqueMap = new Map();
-    combined.forEach(cat => {
-      const key = cat.toLowerCase();
-      if (!uniqueMap.has(key)) uniqueMap.set(key, cat);
-    });
-    return [...uniqueMap.values()];
-  }
+  const meta = [
+    hasContent(workTypeLabel)
+      ? `<p class="work-card-type">${escapeHtml(workTypeLabel)}</p>`
+      : "",
+    hasContent(project.year)
+      ? `<span class="project-year">${escapeHtml(project.year)}</span>`
+      : "",
+  ]
+    .filter(Boolean)
+    .join("");
 
-  function projectVisual(project) {
-    const source = project.mediaType === "image" ? project.media : (project.thumbnail || project.media);
-    const media = source ? `<img class="work-card-image" src="${escapeHtml(source)}" alt="${escapeHtml(project.title)}" loading="lazy" />` : "";
-    const workTypeLabel = getWorkTypes(project).join(" · ");
-    return `<div class="work-card-visual">${media}<p class="work-card-type">${escapeHtml(workTypeLabel)}</p><p class="project-year">${escapeHtml(project.year)}</p></div>`;
-  }
+  const subline = sublineParts.length
+    ? `<p>${escapeHtml(sublineParts.join(" — "))}</p>`
+    : "";
 
-  function projectCard(project) {
-    const href = project.link && project.link.trim() ? escapeHtml(project.link) : "#";
-    const tag = project.link && project.link.trim() ? "a" : "article";
-    const target = project.link && /^https?:\/\//.test(project.link) ? ' target="_blank" rel="noopener noreferrer"' : "";
-    const visual = projectVisual(project);
-    const projectTypeLabel = getProjectTypes(project).join(" · ");
-    const subline = projectTypeLabel ? `<p>${escapeHtml(projectTypeLabel)}</p>` : "";
-    const content = `${visual}<div class="work-card-info"><h3>${escapeHtml(project.title)}</h3>${subline}</div>`;
-    return tag === "a" ? `<a class="work-card" href="${href}"${target}>${content}</a>` : `<article class="work-card">${content}</article>`;
-  }
+  const href = hasContent(project.link) ? project.link : "contact.html";
+  const isExternal = /^https?:\/\//i.test(href);
+  const linkAttrs = isExternal
+    ? `href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer"`
+    : `href="${escapeHtml(href)}"`;
 
-  function renderFeatured(projects) {
-    const target = $("#featured-projects");
-    if (!target) return;
-    target.innerHTML = projects.filter(project => project.featured).slice(0, 3).map(projectCard).join("");
-  }
+  return `
+    <a class="work-card" ${linkAttrs}>
+      <div class="work-card-visual">
+        <img
+          class="work-card-image"
+          src="${escapeHtml(project.image)}"
+          alt="${escapeHtml(project.alt || project.title)}"
+          loading="lazy"
+        />
+        ${meta}
+        <div class="work-card-info">
+          <h3>${escapeHtml(project.title)}</h3>
+          ${subline}
+        </div>
+      </div>
+    </a>
+  `;
+}
 
-  function renderWorks(projects) {
-    const grid = $("#projects-grid");
-    const filters = $("#project-filters");
-    const empty = $("#no-projects");
-    const showMoreWrap = $("#show-more-wrap");
-    const showMoreBtn = $("#show-more-button");
-    if (!grid || !filters) return;
+function layoutMasonryGrid(grid) {
+  if (!grid) return;
+  const styles = window.getComputedStyle(grid);
+  const rowHeight = parseFloat(styles.getPropertyValue("grid-auto-rows")) || 10;
+  const rowGap = parseFloat(styles.getPropertyValue("row-gap")) || 0;
 
-    const INITIAL_LIMIT = 10;
-    let isExpanded = false;
+  grid.querySelectorAll(".work-card").forEach((card) => {
+    const img = card.querySelector(".work-card-image");
+    if (!img) return;
 
-    const uniqueMap = new Map();
-    projects.flatMap(getAllProjectCategories).forEach(cat => {
-      const clean = String(cat || "").trim();
-      if (!clean) return;
-      const key = clean.toLowerCase();
-      if (!uniqueMap.has(key)) uniqueMap.set(key, clean);
-    });
-    const categories = [...uniqueMap.values()];
-
-    filters.innerHTML = `<button class="filter-button is-active" data-filter="all" aria-pressed="true">All</button>` +
-      categories.map(category => `<button class="filter-button" data-filter="${escapeHtml(category)}" aria-pressed="false">${escapeHtml(category)}</button>`).join("");
-
-    const selectedFilters = new Set();
-
-    const syncButtons = () => {
-      const allBtn = filters.querySelector('[data-filter="all"]');
-      if (allBtn) {
-        const isAll = selectedFilters.size === 0;
-        allBtn.classList.toggle("is-active", isAll);
-        allBtn.setAttribute("aria-pressed", String(isAll));
-      }
-      filters.querySelectorAll('.filter-button:not([data-filter="all"])').forEach(btn => {
-        const active = selectedFilters.has(btn.dataset.filter.toLowerCase());
-        btn.classList.toggle("is-active", active);
-        btn.setAttribute("aria-pressed", String(active));
-      });
-    };
-
-    const draw = () => {
-      const matching = selectedFilters.size === 0
-        ? projects
-        : projects.filter(project => {
-            const projCats = getAllProjectCategories(project).map(c => c.toLowerCase());
-            return [...selectedFilters].every(activeKey => projCats.includes(activeKey));
-          });
-
-      const visible = isExpanded ? matching : matching.slice(0, INITIAL_LIMIT);
-      grid.innerHTML = visible.map(projectCard).join("");
-      empty.hidden = matching.length > 0;
-
-      if (showMoreWrap) {
-        showMoreWrap.hidden = isExpanded || matching.length <= INITIAL_LIMIT;
-      }
-    };
-
-    draw();
-
-    if (showMoreBtn) {
-      showMoreBtn.onclick = () => {
-        isExpanded = true;
-        draw();
-      };
+    if (img.naturalWidth && img.naturalHeight) {
+      const ratio = img.naturalWidth / img.naturalHeight;
+      card.classList.toggle("is-landscape", ratio > 1.18);
     }
 
-    filters.onclick = event => {
-      const button = event.target.closest("[data-filter]");
-      if (!button) return;
-      const value = button.dataset.filter;
-      if (value === "all") {
-        selectedFilters.clear();
-      } else {
-        const key = value.toLowerCase();
-        if (selectedFilters.has(key)) {
-          selectedFilters.delete(key);
-        } else {
-          selectedFilters.add(key);
-        }
-      }
-      isExpanded = false;
-      syncButtons();
-      draw();
-    };
+    card.style.gridRowEnd = "auto";
+    const visual = card.querySelector(".work-card-visual");
+    const contentHeight = visual ? visual.getBoundingClientRect().height : 0;
+    if (contentHeight > 0) {
+      const rowSpan = Math.ceil((contentHeight + rowGap) / (rowHeight + rowGap));
+      card.style.gridRowEnd = `span ${rowSpan}`;
+    }
+  });
+}
+
+function initMasonryObserver(grid) {
+  if (!grid) return;
+  const update = () => layoutMasonryGrid(grid);
+
+  grid.querySelectorAll(".work-card-image").forEach((img) => {
+    if (img.complete) {
+      update();
+    } else {
+      img.addEventListener("load", update, { once: true });
+    }
+  });
+
+  if (!grid.dataset.masonryBound) {
+    grid.dataset.masonryBound = "true";
+    window.addEventListener("resize", update);
+  }
+  requestAnimationFrame(update);
+}
+function setupNavigation() {
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".site-nav");
+  if (!toggle || !nav) return;
+
+  const setOpen = (open) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    nav.classList.toggle("is-open", open);
+    document.body.classList.toggle("menu-open", open);
+  };
+
+  toggle.addEventListener("click", () => {
+    setOpen(toggle.getAttribute("aria-expanded") !== "true");
+  });
+
+  nav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setOpen(false));
+  });
+
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setOpen(false);
+  });
+}
+
+async function loadProjects() {
+  const response = await fetch(PROJECTS_URL);
+  if (!response.ok) throw new Error("Projects could not be loaded");
+  const data = await response.json();
+  return Array.isArray(data.projects) ? data.projects : [];
+}
+
+function renderFeaturedProjects(projects) {
+  const container = document.getElementById("featured-projects");
+  if (!container) return;
+
+  const featured = projects.filter((project) => project.featured).slice(0, 6);
+  const items = featured.length ? featured : projects.slice(0, 6);
+  container.innerHTML = items.map(createProjectCard).join("");
+}
+
+function setupWorksPage(projects) {
+  const grid = document.getElementById("work-grid");
+  const filterBar = document.getElementById("work-filters");
+  const emptyState = document.getElementById("no-projects");
+  const showMoreWrap = document.getElementById("show-more-wrap");
+  const showMoreBtn = document.getElementById("show-more-btn");
+  if (!grid || !filterBar) return;
+
+  const categories = ["All"];
+  for (const project of projects) {
+    for (const cat of getProjectCategories(project)) {
+      if (!categories.includes(cat)) categories.push(cat);
+    }
   }
 
-  Promise.all([
-    fetch("content/site.json").then(response => response.ok ? response.json() : Promise.reject(response)),
-    fetch("content/projects.json").then(response => response.ok ? response.json() : Promise.reject(response))
-  ]).then(([site, projectData]) => {
-    applySiteContent(site);
-    const projects = Array.isArray(projectData.projects) ? projectData.projects : [];
-    renderFeatured(projects);
-    renderWorks(projects);
-  }).catch(() => {
-    const grid = $("#projects-grid");
-    if (grid) grid.innerHTML = '<p class="no-projects">Projects could not be loaded. Please open the site via a local web server or live deployment.</p>';
+  let activeFilters = new Set();
+  let isExpanded = false;
+
+  const updateFilterButtons = () => {
+    filterBar.querySelectorAll(".filter-button").forEach((btn) => {
+      const cat = btn.dataset.category;
+      const active =
+        cat === "All" ? activeFilters.size === 0 : activeFilters.has(cat);
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+  };
+
+  const render = () => {
+    const filtered =
+      activeFilters.size === 0
+        ? projects
+        : projects.filter((project) => {
+            const projectCats = getProjectCategories(project);
+            return [...activeFilters].every((selected) =>
+              projectCats.includes(selected)
+            );
+          });
+
+    const visibleItems = isExpanded
+      ? filtered
+      : filtered.slice(0, INITIAL_LIMIT);
+
+    grid.innerHTML = visibleItems.map(createProjectCard).join("");
+    initMasonryObserver(grid);
+
+    if (emptyState) emptyState.hidden = filtered.length !== 0;
+
+    if (showMoreWrap && showMoreBtn) {
+      const hasMore = !isExpanded && filtered.length > INITIAL_LIMIT;
+      showMoreWrap.hidden = !hasMore;
+      if (hasMore) {
+        const remaining = filtered.length - INITIAL_LIMIT;
+        showMoreBtn.textContent = `Show More (${remaining})`;
+      }
+    }
+  };
+
+  if (showMoreBtn) {
+    showMoreBtn.addEventListener("click", () => {
+      isExpanded = true;
+      render();
+    });
+  }
+
+  filterBar.innerHTML = categories
+    .map(
+      (category) =>
+        `<button class="filter-button${
+          category === "All" ? " is-active" : ""
+        }" type="button" data-category="${escapeHtml(
+          category
+        )}" aria-pressed="${category === "All"}">${escapeHtml(category)}</button>`
+    )
+    .join("");
+
+  filterBar.addEventListener("click", (event) => {
+    const button = event.target.closest(".filter-button");
+    if (!button) return;
+
+    const category = button.dataset.category;
+    isExpanded = false;
+
+    if (category === "All") {
+      activeFilters.clear();
+    } else if (activeFilters.has(category)) {
+      activeFilters.delete(category);
+    } else {
+      activeFilters.add(category);
+    }
+
+    updateFilterButtons();
+    render();
   });
-})();
+
+  render();
+}
+
+async function init() {
+  setupNavigation();
+
+  if (
+    !document.getElementById("featured-projects") &&
+    !document.getElementById("work-grid")
+  ) {
+    return;
+  }
+
+  try {
+    const projects = await loadProjects();
+    renderFeaturedProjects(projects);
+    setupWorksPage(projects);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+init();
