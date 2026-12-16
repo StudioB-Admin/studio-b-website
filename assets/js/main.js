@@ -1,4 +1,4 @@
-const PROJECTS_URL = "data/projects.json";
+const PROJECTS_URL = "content/projects.json";
 const INITIAL_LIMIT = 10;
 
 const escapeHtml = (value) =>
