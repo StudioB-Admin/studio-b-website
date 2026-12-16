@@ -14,23 +14,17 @@ function hasContent(value) {
 }
 
 function formatWorkType(workType) {
-  if (Array.isArray(workType)) {
-    return workType.filter(hasContent).join(" · ");
-  }
+  if (Array.isArray(workType)) return workType.filter(hasContent).join(" · ");
   return hasContent(workType) ? String(workType).trim() : "";
 }
 
 function getWorkTypes(project) {
-  if (Array.isArray(project.workType)) {
-    return project.workType.filter(hasContent).map((t) => String(t).trim());
-  }
+  if (Array.isArray(project.workType)) return project.workType.filter(hasContent).map((t) => String(t).trim());
   return hasContent(project.workType) ? [String(project.workType).trim()] : [];
 }
 
 function getProjectTypes(project) {
-  if (Array.isArray(project.projectType)) {
-    return project.projectType.filter(hasContent).map((t) => String(t).trim());
-  }
+  if (Array.isArray(project.projectType)) return project.projectType.filter(hasContent).map((t) => String(t).trim());
   return hasContent(project.projectType) ? [String(project.projectType).trim()] : [];
 }
 
@@ -38,10 +32,7 @@ function getProjectCategories(project) {
   const seen = new Set();
   const list = [];
   for (const cat of [...getWorkTypes(project), ...getProjectTypes(project)]) {
-    if (!seen.has(cat)) {
-      seen.add(cat);
-      list.push(cat);
-    }
+    if (!seen.has(cat)) { seen.add(cat); list.push(cat); }
   }
   return list;
 }
@@ -49,37 +40,19 @@ function getProjectCategories(project) {
 function createProjectCard(project) {
   const workTypeLabel = formatWorkType(project.workType);
   const sublineParts = [project.client, project.projectType].filter(hasContent);
-
   const meta = [
-    hasContent(workTypeLabel)
-      ? `<p class="work-card-type">${escapeHtml(workTypeLabel)}</p>`
-      : "",
-    hasContent(project.year)
-      ? `<span class="project-year">${escapeHtml(project.year)}</span>`
-      : "",
-  ]
-    .filter(Boolean)
-    .join("");
-
-  const subline = sublineParts.length
-    ? `<p>${escapeHtml(sublineParts.join(" — "))}</p>`
-    : "";
-
+    hasContent(workTypeLabel) ? `<p class="work-card-type">${escapeHtml(workTypeLabel)}</p>` : "",
+    hasContent(project.year) ? `<span class="project-year">${escapeHtml(project.year)}</span>` : "",
+  ].filter(Boolean).join("");
+  const subline = sublineParts.length ? `<p>${escapeHtml(sublineParts.join(" — "))}</p>` : "";
   const href = hasContent(project.link) ? project.link : "contact.html";
   const isExternal = /^https?:\/\//i.test(href);
-  const linkAttrs = isExternal
-    ? `href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer"`
-    : `href="${escapeHtml(href)}"`;
+  const linkAttrs = isExternal ? `href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer"` : `href="${escapeHtml(href)}"`;
 
   return `
     <a class="work-card" ${linkAttrs}>
       <div class="work-card-visual">
-        <img
-          class="work-card-image"
-          src="${escapeHtml(project.image)}"
-          alt="${escapeHtml(project.alt || project.title)}"
-          loading="lazy"
-        />
+        <img class="work-card-image" src="${escapeHtml(project.image)}" alt="${escapeHtml(project.alt || project.title)}" loading="lazy" />
         ${meta}
         <div class="work-card-info">
           <h3>${escapeHtml(project.title)}</h3>
@@ -99,12 +72,9 @@ function layoutMasonryGrid(grid) {
   grid.querySelectorAll(".work-card").forEach((card) => {
     const img = card.querySelector(".work-card-image");
     if (!img) return;
-
     if (img.naturalWidth && img.naturalHeight) {
-      const ratio = img.naturalWidth / img.naturalHeight;
-      card.classList.toggle("is-landscape", ratio > 1.18);
+      card.classList.toggle("is-landscape", (img.naturalWidth / img.naturalHeight) > 1.18);
     }
-
     card.style.gridRowEnd = "auto";
     const visual = card.querySelector(".work-card-visual");
     const contentHeight = visual ? visual.getBoundingClientRect().height : 0;
@@ -118,43 +88,29 @@ function layoutMasonryGrid(grid) {
 function initMasonryObserver(grid) {
   if (!grid) return;
   const update = () => layoutMasonryGrid(grid);
-
   grid.querySelectorAll(".work-card-image").forEach((img) => {
-    if (img.complete) {
-      update();
-    } else {
-      img.addEventListener("load", update, { once: true });
-    }
+    if (img.complete) update();
+    else img.addEventListener("load", update, { once: true });
   });
-
   if (!grid.dataset.masonryBound) {
     grid.dataset.masonryBound = "true";
     window.addEventListener("resize", update);
   }
   requestAnimationFrame(update);
 }
+
 function setupNavigation() {
   const toggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".site-nav");
   if (!toggle || !nav) return;
-
   const setOpen = (open) => {
     toggle.setAttribute("aria-expanded", String(open));
     nav.classList.toggle("is-open", open);
     document.body.classList.toggle("menu-open", open);
   };
-
-  toggle.addEventListener("click", () => {
-    setOpen(toggle.getAttribute("aria-expanded") !== "true");
-  });
-
-  nav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => setOpen(false));
-  });
-
-  window.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setOpen(false);
-  });
+  toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+  nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
+  window.addEventListener("keydown", (event) => { if (event.key === "Escape") setOpen(false); });
 }
 
 async function loadProjects() {
@@ -167,7 +123,6 @@ async function loadProjects() {
 function renderFeaturedProjects(projects) {
   const container = document.getElementById("featured-projects");
   if (!container) return;
-
   const featured = projects.filter((project) => project.featured).slice(0, 6);
   const items = featured.length ? featured : projects.slice(0, 6);
   container.innerHTML = items.map(createProjectCard).join("");
@@ -194,76 +149,48 @@ function setupWorksPage(projects) {
   const updateFilterButtons = () => {
     filterBar.querySelectorAll(".filter-button").forEach((btn) => {
       const cat = btn.dataset.category;
-      const active =
-        cat === "All" ? activeFilters.size === 0 : activeFilters.has(cat);
+      const active = cat === "All" ? activeFilters.size === 0 : activeFilters.has(cat);
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-pressed", String(active));
     });
   };
 
   const render = () => {
-    const filtered =
-      activeFilters.size === 0
-        ? projects
-        : projects.filter((project) => {
-            const projectCats = getProjectCategories(project);
-            return [...activeFilters].every((selected) =>
-              projectCats.includes(selected)
-            );
-          });
+    const filtered = activeFilters.size === 0
+      ? projects
+      : projects.filter((project) => {
+          const projectCats = getProjectCategories(project);
+          return [...activeFilters].every((selected) => projectCats.includes(selected));
+        });
 
-    const visibleItems = isExpanded
-      ? filtered
-      : filtered.slice(0, INITIAL_LIMIT);
-
+    const visibleItems = isExpanded ? filtered : filtered.slice(0, INITIAL_LIMIT);
     grid.innerHTML = visibleItems.map(createProjectCard).join("");
     initMasonryObserver(grid);
 
     if (emptyState) emptyState.hidden = filtered.length !== 0;
-
     if (showMoreWrap && showMoreBtn) {
       const hasMore = !isExpanded && filtered.length > INITIAL_LIMIT;
       showMoreWrap.hidden = !hasMore;
-      if (hasMore) {
-        const remaining = filtered.length - INITIAL_LIMIT;
-        showMoreBtn.textContent = `Show More (${remaining})`;
-      }
+      if (hasMore) showMoreBtn.textContent = `Show More (${filtered.length - INITIAL_LIMIT})`;
     }
   };
 
   if (showMoreBtn) {
-    showMoreBtn.addEventListener("click", () => {
-      isExpanded = true;
-      render();
-    });
+    showMoreBtn.addEventListener("click", () => { isExpanded = true; render(); });
   }
 
   filterBar.innerHTML = categories
-    .map(
-      (category) =>
-        `<button class="filter-button${
-          category === "All" ? " is-active" : ""
-        }" type="button" data-category="${escapeHtml(
-          category
-        )}" aria-pressed="${category === "All"}">${escapeHtml(category)}</button>`
-    )
+    .map((category) => `<button class="filter-button${category === "All" ? " is-active" : ""}" type="button" data-category="${escapeHtml(category)}" aria-pressed="${category === "All"}">${escapeHtml(category)}</button>`)
     .join("");
 
   filterBar.addEventListener("click", (event) => {
     const button = event.target.closest(".filter-button");
     if (!button) return;
-
     const category = button.dataset.category;
     isExpanded = false;
-
-    if (category === "All") {
-      activeFilters.clear();
-    } else if (activeFilters.has(category)) {
-      activeFilters.delete(category);
-    } else {
-      activeFilters.add(category);
-    }
-
+    if (category === "All") activeFilters.clear();
+    else if (activeFilters.has(category)) activeFilters.delete(category);
+    else activeFilters.add(category);
     updateFilterButtons();
     render();
   });
@@ -273,14 +200,7 @@ function setupWorksPage(projects) {
 
 async function init() {
   setupNavigation();
-
-  if (
-    !document.getElementById("featured-projects") &&
-    !document.getElementById("work-grid")
-  ) {
-    return;
-  }
-
+  if (!document.getElementById("featured-projects") && !document.getElementById("work-grid")) return;
   try {
     const projects = await loadProjects();
     renderFeaturedProjects(projects);
