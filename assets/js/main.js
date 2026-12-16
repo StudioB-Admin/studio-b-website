@@ -1,5 +1,5 @@
 const PROJECTS_URL = "content/projects.json";
-const INITIAL_LIMIT = 10;
+const INITIAL_LIMIT = 12;
 
 const escapeHtml = (value) =>
   String(value ?? "")
@@ -88,6 +88,7 @@ function layoutMasonryGrid(grid) {
     }
   });
 }
+
 function initMasonryObserver(grid) {
   if (!grid) return;
   const update = () => layoutMasonryGrid(grid);
@@ -227,3 +228,4 @@ async function init() {
 }
 
 init();
+
