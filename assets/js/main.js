@@ -1,4 +1,5 @@
 const PROJECTS_URL = "content/projects.json";
+const SITE_URL = "content/site.json";
 const INITIAL_LIMIT = 12;
 
 const escapeHtml = (value) =>
@@ -111,7 +112,6 @@ function initMasonryObserver(grid) {
   }
   update();
 }
-
 function setupNavigation() {
   document.querySelectorAll("[data-year]").forEach((el) => {
     el.textContent = String(new Date().getFullYear());
@@ -130,11 +130,39 @@ function setupNavigation() {
   window.addEventListener("keydown", (event) => { if (event.key === "Escape") setOpen(false); });
 }
 
-async function loadProjects() {
-  const response = await fetch(PROJECTS_URL);
-  if (!response.ok) throw new Error("Projects could not be loaded");
-  const data = await response.json();
-  return Array.isArray(data.projects) ? data.projects : [];
+async function loadJson(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Could not load ${url}`);
+  return response.json();
+}
+
+function applySiteContent(site) {
+  if (!site) return;
+
+  const homeTitle = document.getElementById("home-title");
+  if (homeTitle && hasContent(site.homeTitle)) homeTitle.innerHTML = site.homeTitle;
+
+  const homeIntro = document.getElementById("home-intro");
+  if (homeIntro && hasContent(site.homeIntro)) homeIntro.textContent = site.homeIntro;
+
+  const aboutText = document.getElementById("about-text");
+  if (aboutText && Array.isArray(site.aboutText) && site.aboutText.length) {
+    aboutText.innerHTML = site.aboutText.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+  }
+
+  const servicesList = document.getElementById("services-list");
+  if (servicesList && Array.isArray(site.services) && site.services.length) {
+    servicesList.innerHTML = site.services.map((s) => `<li>${escapeHtml(s)}</li>`).join("");
+  }
+
+  const approachEl = document.getElementById("studio-approach");
+  if (approachEl && hasContent(site.approach)) approachEl.textContent = site.approach;
+
+  const imprintEl = document.getElementById("legal-imprint");
+  if (imprintEl && hasContent(site.imprint)) imprintEl.innerHTML = site.imprint;
+
+  const privacyEl = document.getElementById("legal-privacy");
+  if (privacyEl && hasContent(site.privacy)) privacyEl.innerHTML = site.privacy;
 }
 
 function renderFeaturedProjects(projects) {
@@ -217,9 +245,15 @@ function setupWorksPage(projects) {
 
 async function init() {
   setupNavigation();
+
+  loadJson(SITE_URL)
+    .then(applySiteContent)
+    .catch((err) => console.error(err));
+
   if (!document.getElementById("featured-projects") && !document.getElementById("projects-grid") && !document.getElementById("work-grid")) return;
   try {
-    const projects = await loadProjects();
+    const data = await loadJson(PROJECTS_URL);
+    const projects = Array.isArray(data.projects) ? data.projects : [];
     renderFeaturedProjects(projects);
     setupWorksPage(projects);
   } catch (error) {
@@ -228,4 +262,3 @@ async function init() {
 }
 
 init();
-
