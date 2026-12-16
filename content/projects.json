@@ -1,24 +1,6 @@
 {
   "projects": [
     {
-      "title": "Der Schacht - Fussball. Kultur. Erzgebirge. ",
-      "workType": [
-        "Music Production",
-        "Sound Design",
-        "Audio Post Production"
-      ],
-      "projectType": [
-        "Podcast"
-      ],
-      "year": "2025",
-      "description": "Podcast",
-      "featured": true,
-      "mediaType": "image",
-      "media": "assets/media/ZZ_Schacht.jpeg",
-      "thumbnail": "assets/media/ZZ_Schacht.jpeg",
-      "link": "https://www.ardsounds.de/sendung/der-schacht-fussball-kultur-erzgebirge/urn:ard:show:7f1ec8082d5e9263/"
-    },
-    {
       "title": "Brueder Selke - Notation 2",
       "workType": [
         "Mixing",
@@ -53,6 +35,24 @@
       "media": "assets/media/BS_Notation_1.jpg",
       "thumbnail": "assets/media/BS_Notation_1.jpg",
       "link": "https://www.rieserler.de/notation-1-der-brueder-selke/"
+    },
+    {
+      "title": "Der Schacht - Fussball. Kultur. Erzgebirge. ",
+      "workType": [
+        "Music Production",
+        "Sound Design",
+        "Audio Post Production"
+      ],
+      "projectType": [
+        "Podcast"
+      ],
+      "year": "2025",
+      "description": "Podcast",
+      "featured": true,
+      "mediaType": "image",
+      "media": "assets/media/ZZ_Schacht.jpeg",
+      "thumbnail": "assets/media/ZZ_Schacht.jpeg",
+      "link": "https://www.ardsounds.de/sendung/der-schacht-fussball-kultur-erzgebirge/urn:ard:show:7f1ec8082d5e9263/"
     },
     {
       "title": "Brueder Selke - Stimmen in Prague",
