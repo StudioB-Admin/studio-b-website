@@ -11,7 +11,6 @@
         "LP / EP"
       ],
       "year": "2026",
-      "description": "LP",
       "featured": true,
       "mediaType": "image",
       "media": "assets/media/BS_Notation_2.jpg",
@@ -29,7 +28,6 @@
         "LP / EP"
       ],
       "year": "2026",
-      "description": "LP",
       "featured": false,
       "mediaType": "image",
       "media": "assets/media/BS_Notation_1.jpg",
@@ -47,7 +45,6 @@
         "Podcast"
       ],
       "year": "2025",
-      "description": "Podcast",
       "featured": true,
       "mediaType": "image",
       "media": "assets/media/ZZ_Schacht.jpeg",
@@ -64,7 +61,6 @@
         "LP / EP"
       ],
       "year": "2023",
-      "description": "LP",
       "featured": true,
       "mediaType": "audio",
       "media": "assets/media/BS_Stimmen.jpg",
@@ -81,7 +77,6 @@
         "LP / EP"
       ],
       "year": "2023",
-      "description": "LP",
       "featured": false,
       "mediaType": "audio",
       "media": "assets/media/BS_Belka.avif",
@@ -99,7 +94,6 @@
         "Documentary"
       ],
       "year": "2023",
-      "description": "Documentary",
       "featured": true,
       "mediaType": "image",
       "media": "assets/media/JD_Limit.jpg",
@@ -117,7 +111,6 @@
         "LP / EP"
       ],
       "year": "2022",
-      "description": "LP",
       "featured": false,
       "mediaType": "audio",
       "media": "assets/media/BS_Marienborn.avif",
@@ -135,7 +128,6 @@
         "Single"
       ],
       "year": "2021",
-      "description": "EP",
       "featured": false,
       "mediaType": "audio",
       "media": "assets/media/BS_QP.avif",
@@ -153,7 +145,6 @@
         "Commercial / Brand"
       ],
       "year": "2022",
-      "description": "Commercial / Brand",
       "featured": false,
       "mediaType": "image",
       "media": "assets/media/Globetrotter.jpg",
@@ -171,7 +162,6 @@
         "Documentary"
       ],
       "year": "2022",
-      "description": "Documentary",
       "featured": true,
       "mediaType": "image",
       "media": "assets/media/The_North_Drift.png",
@@ -189,7 +179,6 @@
         "Commercial / Brand"
       ],
       "year": "2021",
-      "description": "Commercial / Brand",
       "featured": false,
       "mediaType": "image",
       "media": "assets/media/Sachsen_Energie.png",
@@ -238,7 +227,6 @@
         "Theatre / Performance"
       ],
       "year": "2021",
-      "description": "Theatre / Performance",
       "featured": true,
       "mediaType": "image",
       "media": "assets/media/Wand.jpg",
@@ -254,7 +242,6 @@
         "Theatre / Performance"
       ],
       "year": "2020",
-      "description": "Theatre / Performance",
       "featured": false,
       "mediaType": "image",
       "media": "assets/media/Alldasschoene.jpg",
@@ -272,7 +259,6 @@
         "Documentary"
       ],
       "year": "2019",
-      "description": "Documentary",
       "featured": true,
       "mediaType": "image",
       "media": "assets/media/Lifeline.jpeg",
@@ -290,7 +276,6 @@
         "Documentary"
       ],
       "year": "2019",
-      "description": "Documentary",
       "featured": false,
       "mediaType": "image",
       "media": "assets/media/Starting-with-Fragments.jpg",
@@ -360,7 +345,6 @@
         "Commercial / Brand"
       ],
       "year": "2015",
-      "description": "Commercial / Brand",
       "featured": false,
       "mediaType": "image",
       "media": "assets/media/99_Problems.png",
