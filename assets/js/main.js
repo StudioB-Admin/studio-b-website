@@ -86,7 +86,6 @@ function layoutMasonryGrid(grid) {
     }
   });
 }
-
 function initMasonryObserver(grid) {
   if (!grid) return;
   const update = () => layoutMasonryGrid(grid);
@@ -225,4 +224,3 @@ async function init() {
 }
 
 init();
-
