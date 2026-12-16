@@ -66,7 +66,7 @@ function createProjectCard(project) {
 function layoutMasonryGrid(grid) {
   if (!grid) return;
   const styles = window.getComputedStyle(grid);
-  const rowHeight = parseFloat(styles.getPropertyValue("grid-auto-rows")) || 10;
+  const rowHeight = parseFloat(styles.getPropertyValue("grid-auto-rows")) || 8;
   const rowGap = parseFloat(styles.getPropertyValue("row-gap")) || 0;
 
   grid.querySelectorAll(".work-card").forEach((card) => {
@@ -75,14 +75,13 @@ function layoutMasonryGrid(grid) {
     if (img.naturalWidth && img.naturalHeight) {
       card.classList.toggle("is-landscape", (img.naturalWidth / img.naturalHeight) > 1.18);
     }
-    card.style.gridRowEnd = "auto";
     const visual = card.querySelector(".work-card-visual");
-    const contentHeight = visual ? visual.getBoundingClientRect().height : 0;
-    if (contentHeight > 0) {
+    const contentHeight = visual ? visual.offsetHeight : 0;
+    if (contentHeight > 20) {
       const rowSpan = Math.ceil((contentHeight + rowGap) / (rowHeight + rowGap));
       card.style.gridRowEnd = `span ${rowSpan}`;
     } else {
-      card.style.gridRowEnd = "span 18";
+      card.style.gridRowEnd = "span 22";
     }
   });
 }
@@ -93,7 +92,7 @@ function initMasonryObserver(grid) {
   if (typeof ResizeObserver !== "undefined") {
     if (grid._ro) grid._ro.disconnect();
     grid._ro = new ResizeObserver(update);
-    grid.querySelectorAll(".work-card-visual").forEach((el) => grid._ro.observe(el));
+    grid.querySelectorAll(".work-card-image, .work-card-visual").forEach((el) => grid._ro.observe(el));
   }
 
   grid.querySelectorAll(".work-card-image").forEach((img) => {
@@ -104,6 +103,7 @@ function initMasonryObserver(grid) {
   if (!grid.dataset.masonryBound) {
     grid.dataset.masonryBound = "true";
     window.addEventListener("resize", update);
+    window.addEventListener("load", update);
   }
   update();
 }
@@ -184,7 +184,7 @@ function setupWorksPage(projects) {
     if (showMoreWrap && showMoreBtn) {
       const hasMore = !isExpanded && filtered.length > INITIAL_LIMIT;
       showMoreWrap.hidden = !hasMore;
-      if (hasMore) showMoreBtn.textContent = `Show More (${filtered.length - INITIAL_LIMIT})`;
+      showMoreBtn.textContent = "Show More";
     }
   };
 
