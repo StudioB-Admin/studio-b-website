@@ -63,13 +63,11 @@ h1 em, h2 em, .display-copy em { font-family: Georgia, serif; font-weight: 400; 
 .section-heading .text-link { margin: 0; }
 .selected-work { padding-top: 23px; padding-bottom: clamp(64px, 9vw, 130px); }
 
-/* Startseite: Ruhiges 3-Spalten 1:1 Schachbrett */
 .featured-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1vw, 14px); margin-top: clamp(36px, 5vw, 72px); }
 .featured-grid .work-card { aspect-ratio: 1 / 1; }
 .featured-grid .work-card-visual { position: absolute; inset: 0; height: 100%; }
 .featured-grid .work-card-image { position: absolute; inset: 0; height: 100%; object-fit: cover; }
 
-/* Kachel-Basis & Hover-Overlay */
 .work-card { position: relative; display: block; overflow: hidden; background: #181817; min-width: 0; }
 .work-card-visual { position: relative; width: 100%; isolation: isolate; }
 .work-card-visual::after { position: absolute; z-index: 1; inset: 0; background: rgba(14, 15, 14, 0.8); opacity: 0; content: ""; transition: opacity .3s ease; pointer-events: none; }
@@ -115,12 +113,10 @@ h1 em, h2 em, .display-copy em { font-family: Georgia, serif; font-weight: 400; 
 .filter-button { padding: 7px 12px; border: 1px solid var(--line); border-radius: 100px; background: transparent; font-family: var(--mono); font-size: 11px; text-transform: uppercase; transition: .2s ease; }
 .filter-button:hover, .filter-button.is-active { border-color: var(--ink); background: var(--ink); color: var(--paper); }
 
-/* Works-Seite: 5-Spalten Masonry in Original-Seitenverhältnissen */
 .work-grid-wrap { padding-top: clamp(38px, 6vw, 88px); padding-bottom: clamp(60px, 9vw, 140px); }
-.work-grid { columns: 5 200px; column-gap: clamp(8px, 1vw, 14px); }
-.work-grid .work-card { break-inside: avoid; margin-bottom: clamp(8px, 1vw, 14px); }
+.work-grid { columns: 3; column-gap: clamp(12px, 1.4vw, 20px); }
+.work-grid .work-card { display: inline-block; width: 100%; vertical-align: top; break-inside: avoid; margin-bottom: clamp(12px, 1.4vw, 20px); }
 
-/* Show More Button */
 .show-more-wrap { display: flex; justify-content: center; margin-top: clamp(32px, 4.5vw, 56px); }
 .show-more-wrap[hidden] { display: none; }
 .show-more-button { padding: 13px 38px; border: 1px solid var(--ink); border-radius: var(--radius); background: transparent; color: var(--ink); font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; transition: background .2s ease, color .2s ease; }
@@ -162,13 +158,10 @@ h1 em, h2 em, .display-copy em { font-family: Georgia, serif; font-weight: 400; 
 .legal-body a { border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
 .legal-body a:hover { background: var(--acid); }
 
-@media (max-width: 1280px) {
-  .work-grid { columns: 4 190px; }
-}
-
 @media (max-width: 980px) {
   .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .work-grid { columns: 3 180px; }
+  .work-grid { columns: 2; column-gap: 12px; }
+  .work-grid .work-card { margin-bottom: 12px; }
 }
 
 @media (hover: none) {
@@ -200,11 +193,13 @@ h1 em, h2 em, .display-copy em { font-family: Georgia, serif; font-weight: 400; 
   .works-intro { display: block; }
   .works-intro h1 { margin-bottom: 35px; }
   .work-filter { align-items: flex-start; flex-direction: column; gap: 17px; }
-  .work-grid { columns: 2 140px; column-gap: 10px; }
-  .work-grid .work-card { margin-bottom: 10px; }
+  .work-grid { columns: 1; }
+  .work-grid .work-card { margin-bottom: 12px; }
   .form-row { grid-template-columns: 1fr; gap: 9px; }
   .submit-button { align-self: flex-start; }
   .project-note { align-items: flex-start; flex-direction: column; }
 }
 
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
